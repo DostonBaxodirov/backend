@@ -1,0 +1,146 @@
+# Backend Academy — talablar va holat
+
+> **Session boshida:** shu faylni to'liq o'qing va 6-bo'limdagi "Keyingi mavzu"dan davom eting.
+> **Session oxirida:** `npm run check` ni ishga tushiring, 7 va 8-bo'limlarni yangilang.
+> Yangilanmagan bo'lsa, ish tugagan hisoblanmaydi.
+
+## 1. Maqsad va foydalanuvchi talablari
+
+`source/backend_full.json` dagi **798 ta mavzu** (9 qism, 34 bo'lim) bo'yicha o'zbek tilidagi o'quv sayti.
+
+Foydalanuvchining asl shartlari:
+
+1. `source` ichidagi JSON — backend dasturchi uchun kerakli mavzular ro'yxati.
+2. **Har bir mavzu alohida sahifa.** Senior backend dasturchi sifatida to'liq tushuntiriladi: misollar,
+   kod namunalari, hayotiy misollar, real loyihalarda qanday ishlashi.
+3. Animatsiyalar, giflar, grafiklar bilan, mavzu to'liq yoritilsin, **oddiy tilda**.
+4. Asosiy shartlar va yozish tartibi MD faylda tursin (shu fayl).
+5. MD oxirida oxirgi holat bo'lsin; har session tugagach yangilansin, yangi session shu joydan
+   oldingidek davom etsin.
+6. O'quvchi saytga har kirganda **qolgan joyidan davom etsin**, boshidan boshlamasin.
+
+## 2. Asosiy qoidalar
+
+1. Sukut bo'yicha **bitta session = bitta mavzu**, lekin chuqur. Foydalanuvchi ko'proq so'rasa, ko'proq yoziladi.
+   Sifat tushsa, sonni kamaytiring.
+2. Tartib — JSON bo'yicha: 1.1 → 1.2 → … → 34.12. Tartib o'zgarsa, sababi jurnalga yoziladi.
+3. Til — o'zbek (lotin), sodda va qisqa gaplar. Texnik atama inglizcha qoladi (load balancer, cache, index…),
+   birinchi uchraganda bir jumlada izohlanadi.
+4. Kod misollari: asosiy til **Go**; foydali joyda `CodeTabs` bilan TypeScript yoki Python. Baza mavzularida SQL,
+   DevOps mavzularida YAML/Bash. Til mavzularida (1.9–1.18) o'sha tilning o'zi.
+5. Kod **ishlaydigan** bo'lsin. Iloji borini ishga tushirib tekshiring; `output` ga faqat haqiqiy natija yoziladi.
+   Tekshirilmagan narsa jurnalda aytiladi.
+6. Raqam va faktlarni to'qimang. Grafikdagi `source` — majburiy: o'lchov sharoiti, manba yoki
+   "tushuntirish uchun taxminiy raqamlar". Real kompaniya haqida faqat ommaga ma'lum, aniq fakt.
+7. "Nima" bilan birga "nima uchun", "qachon ishlatmaslik kerak" va trade-off'lar ham aytiladi.
+8. Xavfsizlik mavzulari himoya nuqtai nazaridan yoziladi.
+9. Mavzu boshqasiga tayansa, `prerequisites` ga yoziladi va matnda `<Link>` beriladi. Hali o'tilmagan tushuncha
+   bir jumlada izohlanadi.
+10. Oldingi darslardagi misolni takrorlamang; yaqin mavzularda (masalan 15.x) misollar bir-birini davom ettirsin.
+
+## 3. Dars tuzilishi
+
+Shablon: `src/content/topics/_TEMPLATE.tsx`. ★ — majburiy (`npm run status` asosiylarini tekshiradi).
+
+| # | Bo'lim | Komponent | Mazmuni |
+|---|---|---|---|
+| 1 ★ | Nima uchun kerak? | `Section` | Muammo: bu tushunchasiz nima qiyin bo'lardi |
+| 2 ★ | Hayotiy o'xshatish | `Callout type="analogy"` | Kundalik hayotdan misol va moslik |
+| 3 ★ | Qanday ishlaydi? | `Section`, `h3` | Oddiydan murakkabga, maydalab |
+| 4 ★ | Animatsiya | `FlowDiagram`, `SequenceDiagram`, `StepPlayer`, `Terminal`, maxsus viz | Kamida 1 ta, yaxshisi 2 ta |
+| 5 | Grafik | `LineChart`, `BarChart` | Raqam mavzuni ochib bersa |
+| 6 ★ | Kod misollari | `CodeBlock`, `CodeTabs` | Oddiy → o'rta → real loyiha |
+| 7 ★ | Real loyihada | `Callout type="production"`, `UseCases` | Aniq senariy: tizim, yuklama, qaror, natija |
+| 8 | Ichkarida nima bo'ladi? | `Callout type="senior"` | Ichki mexanizm va trade-off'lar |
+| 9 | Taqqoslash | `Compare` | Muqobillar, qachon qaysi biri |
+| 10 ★ | Best practices | `DoDont` | Yomon va yaxshi yechim, sababi bilan |
+| 11 ★ | Keng tarqalgan xatolar | `Callout type="warning"/"danger"` | Xato, oqibati, yechimi |
+| 12 ★ | Intervyu savollari | `Interview` | 3–6 ta savol va javob |
+| 13 ★ | Test | `Quiz` | 4–6 ta savol, izoh bilan |
+| 14 ★ | Amaliy mashq | `Exercise` | 1–3 ta, yechimi bilan |
+| 15 ★ | Xulosa | `KeyPoints` | 5–8 ta asosiy fikr |
+
+**Sifat mezoni:** o'quvchi faqat shu darsni o'qib, mavzuni intervyuda tushuntira olsin va real loyihada to'g'ri qo'llay olsin.
+
+**Animatsiya haqida.** GIF fayl o'rniga kod bilan chizilgan, aylanib turadigan animatsiya (`FlowDiagram`) ishlatiladi:
+yengil, tiniq, to'xtatish mumkin. Animatsiya bezak emas, jarayonni ko'rsatsin. Tayyor komponent yetmasa —
+`src/components/viz/<slug>-<nom>.tsx` (`"use client"`; `prefers-reduced-motion` hisobga olinsin).
+
+## 4. Yangi dars yozish tartibi
+
+1. 6-bo'limdan "Keyingi mavzu"ni aniqlang.
+2. `cp src/content/topics/_TEMPLATE.tsx src/content/topics/<slug>.tsx` (`"1.10"` → `1-10`).
+3. Darsni yozing, `meta.id` ni to'g'rilang, kod misollarini ishga tushirib tekshiring.
+4. `src/content/registry.ts` ga tartib bo'yicha qator qo'shing: `"1-1": () => import("./topics/1-1"),`
+5. `npm run check`, so'ng sahifani brauzerda ko'zdan kechiring.
+6. 7 va 8-bo'limlarni yangilang.
+
+## 5. Texnik ma'lumot
+
+```bash
+npm run dev        # http://localhost:3001
+npm run build      # barcha sahifalar statik yig'iladi
+npm run check      # typecheck + lint + status
+npm run status     # darslarni tekshiradi va 6-bo'limni qayta yozadi
+npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
+```
+
+- **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, `motion`, `shiki`, `lucide-react`.
+  Next 16 API'lari o'zgargan: kod yozishdan oldin `node_modules/next/dist/docs/` ga qarang.
+- Asos `../Golang/go-academy` dan olingan. U alohida loyiha (3000-port), unga tegmang.
+- **Port doim 3001.** O'quvchi holati localStorage'da, u portga bog'liq: port o'zgarsa, progress ko'rinmaydi.
+- **Sahifalar:** `/`, `/section/[id]`, `/learn/[slug]`. Yozilmagan mavzu "tayyorlanmoqda" bo'lib chiqadi.
+- **Darslar** server komponent; komponentlar faqat `@/components/lesson` dan import qilinadi.
+- **Davom ettirish** (`src/lib/progress.ts`, `LessonShell.tsx`, `Shell.tsx`):
+  - har dars uchun `section` id + uning ichidagi ulush saqlanadi. Shuning uchun har `Section` ning `id` si
+    dars ichida noyob bo'lsin va **chop etilgan darsda o'zgartirilmasin**;
+  - yangi tab yoki brauzerda `/` ochilsa, qolgan darsga o'tadi; shu tab ichida bosh sahifa odatdagidek ochiladi;
+  - dars tugatilgan bo'lsa, keyingi tugatilmagan tayyor dars ochiladi;
+  - test javoblari ham saqlanadi. Bitta darsda ikkita `Quiz` bo'lsa, `id` bering.
+- **`cacheComponents: true`:** `params` faqat `<Suspense>` ichida `await` qilinadi; server komponentda `Date.now()`
+  va `Math.random()` ishlatilmaydi.
+- **JSX matnida:** `{` `}` → `{"{ }"}`, `//` → `{"//"}`; ichki havola — `next/link`. `'` ni escape qilish shart emas.
+
+---
+
+## 6. Joriy holat
+
+<!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
+| Ko'rsatkich | Qiymat |
+|---|---|
+| Tayyor mavzular | **2 / 798** |
+| Oxirgi tayyor mavzu | 1.2 — Frontend va backend farqi |
+| **Keyingi mavzu** | **1.3 — Client-server modeli** (`src/content/topics/1-3.tsx`) |
+| Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 1-bo'lim "Backend asoslari" |
+
+| Qism | Bo'limlar | Mavzular | Tayyor |
+|---|---|---|---|
+| 1. Fundamental bilimlar | 1–5 | 113 | 2 |
+| 2. Tarmoq va API | 6–9 | 95 | 0 |
+| 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
+| 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
+| 5. Xavfsizlik | 19–21 | 78 | 0 |
+| 6. Arxitektura va tizim dizayni | 22–25 | 126 | 0 |
+| 7. Sifat va unumdorlik | 26–28 | 72 | 0 |
+| 8. DevOps va cloud | 29–31 | 76 | 0 |
+| 9. Amaliy integratsiyalar va kasbiy ko'nikmalar | 32–34 | 35 | 0 |
+<!-- STATUS:END -->
+
+## 7. Keyingi session uchun eslatma
+
+- Chala qolgan ish yo'q. Keyingisi: 1.3 Client-server modeli.
+- Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
+  HTML (`GET /products/{id}`) va JSON (`GET /api/products/{id}`) ko'rinishida. Davom ettirish mumkin.
+- Tushuntirib bo'lingan, takrorlamang: "client'ga ishonmang", backend ichidagi qatlamlar (1.1); SSR/CSR, API contract,
+  expand and contract, BFF (1.2). 1.3 da urg'u: client va server rol ekani (server ham boshqasiga client bo'ladi),
+  port/manzil, bir serverga ko'p client, thin/thick client, P2P bilan taqqoslash. So'rovning ichki bosqichlari — 1.4 da.
+- `LineChart` da sonli `x` haqiqiy masofada, matnli `x` teng oraliqda chiziladi.
+- Sahifani telefon kengligida ham tekshiring (390px): yon tomonga toshish bo'lmasin.
+
+## 8. Session jurnali
+
+| # | Sana | Bajarilgan ish | Izoh |
+|---|---|---|---|
+| 1 | 2026-12-24 | Loyiha asosi: Next.js, 798 mavzu sahifasi, dars komponentlari, davom ettirish mexanizmi, `npm run status`, shu fayl | Kontent hali yo'q |
+| 2 | 2026-12-24 | **1.1 Backend nima va vazifalari** — 15 bo'lim; viz: `1-1-trust-boundary` (soxta narx simulyatori), buyurtma yo'li sxemasi | Go 1.26 va Node 24 kodlari ishga tushirib tekshirildi; 20 ta parallel so'rovda oxirgi tovar bir marta sotildi. Grafik yo'q (o'lchanadigan raqam yo'q). Umumiy tuzatish: telefonda `FlowDiagram` joriy qadamga suriladi, `DoDont` toshmaydi |
+| 3 | 2026-12-24 | **1.2 Frontend va backend farqi** — 15 bo'lim; viz: `1-2-who-does-it` (saralash o'yini), SSR/CSR sequence, BFF sxemasi | SSR/CSR vaqti Chrome 155 da o'lchandi (9 ta ochilish medianasi: kechikishning 1× va 3× i). Go kodlari va JS natijalari ishga tushirib tekshirildi; `app.js` o'lchovda ishlatilgan kodning o'zi. Umumiy tuzatish: `LineChart` X o'qi masshtabi, telefonda yirikroq yozuv |

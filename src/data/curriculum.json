@@ -1,0 +1,4255 @@
+{
+  "subject": "Backend",
+  "total_sections": 34,
+  "total_topics": 798,
+  "parts": [
+    {
+      "part": 1,
+      "title": "Fundamental bilimlar",
+      "sections": [
+        {
+          "id": 1,
+          "title": "Backend asoslari",
+          "topics": [
+            {
+              "id": "1.1",
+              "title": "Backend nima va vazifalari",
+              "group": null
+            },
+            {
+              "id": "1.2",
+              "title": "Frontend va backend farqi",
+              "group": null
+            },
+            {
+              "id": "1.3",
+              "title": "Client-server modeli",
+              "group": null
+            },
+            {
+              "id": "1.4",
+              "title": "So'rov-javob sikli",
+              "group": null
+            },
+            {
+              "id": "1.5",
+              "title": "Backend dasturchi rollari",
+              "group": null
+            },
+            {
+              "id": "1.6",
+              "title": "Stateless va stateful servislar",
+              "group": null
+            },
+            {
+              "id": "1.7",
+              "title": "Sinxron va asinxron ishlov berish",
+              "group": null
+            },
+            {
+              "id": "1.8",
+              "title": "Funksional va nofunksional talablar",
+              "group": null
+            },
+            {
+              "id": "1.9",
+              "title": "Go",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.10",
+              "title": "Java",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.11",
+              "title": "Kotlin",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.12",
+              "title": "C#",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.13",
+              "title": "Python",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.14",
+              "title": "JavaScript / TypeScript (Node.js)",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.15",
+              "title": "PHP",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.16",
+              "title": "Ruby",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.17",
+              "title": "Rust",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.18",
+              "title": "Elixir",
+              "group": "Dasturlash tillari"
+            },
+            {
+              "id": "1.19",
+              "title": "Til tanlash mezonlari",
+              "group": "Dasturlash tillari"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Dasturlash asoslari",
+          "topics": [
+            {
+              "id": "2.1",
+              "title": "Protsedurali",
+              "group": "Paradigmalar"
+            },
+            {
+              "id": "2.2",
+              "title": "Obyektga yo'naltirilgan (OOP)",
+              "group": "Paradigmalar"
+            },
+            {
+              "id": "2.3",
+              "title": "Funksional",
+              "group": "Paradigmalar"
+            },
+            {
+              "id": "2.4",
+              "title": "Hodisaga asoslangan (event-driven)",
+              "group": "Paradigmalar"
+            },
+            {
+              "id": "2.5",
+              "title": "Deklarativ",
+              "group": "Paradigmalar"
+            },
+            {
+              "id": "2.6",
+              "title": "Inkapsulyatsiya",
+              "group": "OOP"
+            },
+            {
+              "id": "2.7",
+              "title": "Meros",
+              "group": "OOP"
+            },
+            {
+              "id": "2.8",
+              "title": "Polimorfizm",
+              "group": "OOP"
+            },
+            {
+              "id": "2.9",
+              "title": "Abstraksiya",
+              "group": "OOP"
+            },
+            {
+              "id": "2.10",
+              "title": "Kompozitsiya va meros orasida tanlash",
+              "group": "OOP"
+            },
+            {
+              "id": "2.11",
+              "title": "Statik va dinamik tiplash",
+              "group": null
+            },
+            {
+              "id": "2.12",
+              "title": "Kuchli va zaif tiplash",
+              "group": null
+            },
+            {
+              "id": "2.13",
+              "title": "Xatolarni boshqarish: exception va qiymat sifatida",
+              "group": null
+            },
+            {
+              "id": "2.14",
+              "title": "Xotira boshqaruvi: stack va heap",
+              "group": null
+            },
+            {
+              "id": "2.15",
+              "title": "Garbage collection",
+              "group": null
+            },
+            {
+              "id": "2.16",
+              "title": "Kompilyatsiya, interpretatsiya, JIT",
+              "group": null
+            },
+            {
+              "id": "2.17",
+              "title": "Regular expressions",
+              "group": null
+            },
+            {
+              "id": "2.18",
+              "title": "Paket menejerlari",
+              "group": null
+            },
+            {
+              "id": "2.19",
+              "title": "Serializatsiya va deserializatsiya",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Algoritmlar va ma'lumotlar tuzilmalari",
+          "topics": [
+            {
+              "id": "3.1",
+              "title": "Big O",
+              "group": "Murakkablik"
+            },
+            {
+              "id": "3.2",
+              "title": "Vaqt murakkabligi",
+              "group": "Murakkablik"
+            },
+            {
+              "id": "3.3",
+              "title": "Xotira murakkabligi",
+              "group": "Murakkablik"
+            },
+            {
+              "id": "3.4",
+              "title": "Amortizatsiyalangan tahlil",
+              "group": "Murakkablik"
+            },
+            {
+              "id": "3.5",
+              "title": "Array",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.6",
+              "title": "Linked list",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.7",
+              "title": "Stack",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.8",
+              "title": "Queue",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.9",
+              "title": "Hash table",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.10",
+              "title": "Heap / priority queue",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.11",
+              "title": "Binary search tree",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.12",
+              "title": "Balanslangan daraxtlar",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.13",
+              "title": "B-tree va B+ tree",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.14",
+              "title": "LSM-tree",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.15",
+              "title": "Trie",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.16",
+              "title": "Graf",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.17",
+              "title": "Skip list",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.18",
+              "title": "Bloom filter",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.19",
+              "title": "HyperLogLog",
+              "group": "Ma'lumotlar tuzilmalari"
+            },
+            {
+              "id": "3.20",
+              "title": "Saralash",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.21",
+              "title": "Binary search",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.22",
+              "title": "BFS va DFS",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.23",
+              "title": "Dijkstra",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.24",
+              "title": "Rekursiya",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.25",
+              "title": "Dinamik dasturlash",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.26",
+              "title": "Greedy",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.27",
+              "title": "Sliding window",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.28",
+              "title": "Two pointers",
+              "group": "Algoritmlar"
+            },
+            {
+              "id": "3.29",
+              "title": "Consistent hashing",
+              "group": "Algoritmlar"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Operatsion tizim va Linux",
+          "topics": [
+            {
+              "id": "4.1",
+              "title": "Process",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.2",
+              "title": "Thread",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.3",
+              "title": "Coroutine / green thread",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.4",
+              "title": "Context switching",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.5",
+              "title": "CPU scheduling",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.6",
+              "title": "Virtual xotira",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.7",
+              "title": "File descriptor",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.8",
+              "title": "System call",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.9",
+              "title": "Signallar",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.10",
+              "title": "IPC",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.11",
+              "title": "Blocking va non-blocking I/O",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.12",
+              "title": "I/O multiplexing: select, poll, epoll",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.13",
+              "title": "Fayl tizimlari",
+              "group": "OS asoslari"
+            },
+            {
+              "id": "4.14",
+              "title": "Terminal va shell",
+              "group": "Linux"
+            },
+            {
+              "id": "4.15",
+              "title": "Fayl huquqlari",
+              "group": "Linux"
+            },
+            {
+              "id": "4.16",
+              "title": "Foydalanuvchi va guruhlar",
+              "group": "Linux"
+            },
+            {
+              "id": "4.17",
+              "title": "Bash skriptlar",
+              "group": "Linux"
+            },
+            {
+              "id": "4.18",
+              "title": "Jarayonlarni boshqarish: ps, top, kill",
+              "group": "Linux"
+            },
+            {
+              "id": "4.19",
+              "title": "systemd",
+              "group": "Linux"
+            },
+            {
+              "id": "4.20",
+              "title": "journalctl",
+              "group": "Linux"
+            },
+            {
+              "id": "4.21",
+              "title": "cron",
+              "group": "Linux"
+            },
+            {
+              "id": "4.22",
+              "title": "Paket menejerlari: apt, dnf",
+              "group": "Linux"
+            },
+            {
+              "id": "4.23",
+              "title": "SSH",
+              "group": "Linux"
+            },
+            {
+              "id": "4.24",
+              "title": "Matn bilan ishlash: grep, sed, awk",
+              "group": "Linux"
+            },
+            {
+              "id": "4.25",
+              "title": "Tarmoq vositalari: curl, ss, dig, tcpdump",
+              "group": "Linux"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "title": "Versiya nazorati",
+          "topics": [
+            {
+              "id": "5.1",
+              "title": "commit",
+              "group": "Git"
+            },
+            {
+              "id": "5.2",
+              "title": "branch",
+              "group": "Git"
+            },
+            {
+              "id": "5.3",
+              "title": "merge",
+              "group": "Git"
+            },
+            {
+              "id": "5.4",
+              "title": "rebase",
+              "group": "Git"
+            },
+            {
+              "id": "5.5",
+              "title": "cherry-pick",
+              "group": "Git"
+            },
+            {
+              "id": "5.6",
+              "title": "stash",
+              "group": "Git"
+            },
+            {
+              "id": "5.7",
+              "title": "reset va revert",
+              "group": "Git"
+            },
+            {
+              "id": "5.8",
+              "title": "Konfliktlarni hal qilish",
+              "group": "Git"
+            },
+            {
+              "id": "5.9",
+              "title": "tag",
+              "group": "Git"
+            },
+            {
+              "id": "5.10",
+              "title": "reflog",
+              "group": "Git"
+            },
+            {
+              "id": "5.11",
+              "title": "Git hooks",
+              "group": "Git"
+            },
+            {
+              "id": "5.12",
+              "title": ".gitignore",
+              "group": "Git"
+            },
+            {
+              "id": "5.13",
+              "title": "GitHub / GitLab / Bitbucket",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.14",
+              "title": "Pull request",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.15",
+              "title": "Code review",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.16",
+              "title": "Git Flow",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.17",
+              "title": "GitHub Flow",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.18",
+              "title": "Trunk-based development",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.19",
+              "title": "Conventional Commits",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.20",
+              "title": "Semantic versioning",
+              "group": "Jamoaviy ish"
+            },
+            {
+              "id": "5.21",
+              "title": "Monorepo va polyrepo",
+              "group": "Jamoaviy ish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Tarmoq va API",
+      "sections": [
+        {
+          "id": 6,
+          "title": "Tarmoq asoslari",
+          "topics": [
+            {
+              "id": "6.1",
+              "title": "OSI modeli",
+              "group": null
+            },
+            {
+              "id": "6.2",
+              "title": "TCP/IP modeli",
+              "group": null
+            },
+            {
+              "id": "6.3",
+              "title": "IP manzil va subnet, CIDR",
+              "group": null
+            },
+            {
+              "id": "6.4",
+              "title": "IPv4 va IPv6",
+              "group": null
+            },
+            {
+              "id": "6.5",
+              "title": "Port",
+              "group": null
+            },
+            {
+              "id": "6.6",
+              "title": "NAT",
+              "group": null
+            },
+            {
+              "id": "6.7",
+              "title": "TCP",
+              "group": null
+            },
+            {
+              "id": "6.8",
+              "title": "TCP three-way handshake",
+              "group": null
+            },
+            {
+              "id": "6.9",
+              "title": "UDP",
+              "group": null
+            },
+            {
+              "id": "6.10",
+              "title": "QUIC",
+              "group": null
+            },
+            {
+              "id": "6.11",
+              "title": "Socket",
+              "group": null
+            },
+            {
+              "id": "6.12",
+              "title": "Firewall",
+              "group": null
+            },
+            {
+              "id": "6.13",
+              "title": "VPN",
+              "group": null
+            },
+            {
+              "id": "6.14",
+              "title": "Latency, bandwidth, throughput",
+              "group": null
+            },
+            {
+              "id": "6.15",
+              "title": "DNS qanday ishlaydi",
+              "group": "DNS"
+            },
+            {
+              "id": "6.16",
+              "title": "A va AAAA yozuvlari",
+              "group": "DNS"
+            },
+            {
+              "id": "6.17",
+              "title": "CNAME",
+              "group": "DNS"
+            },
+            {
+              "id": "6.18",
+              "title": "MX",
+              "group": "DNS"
+            },
+            {
+              "id": "6.19",
+              "title": "TXT",
+              "group": "DNS"
+            },
+            {
+              "id": "6.20",
+              "title": "NS",
+              "group": "DNS"
+            },
+            {
+              "id": "6.21",
+              "title": "TTL",
+              "group": "DNS"
+            },
+            {
+              "id": "6.22",
+              "title": "Domen va hosting",
+              "group": null
+            },
+            {
+              "id": "6.23",
+              "title": "Brauzer qanday ishlaydi",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "title": "HTTP",
+          "topics": [
+            {
+              "id": "7.1",
+              "title": "So'rov va javob tuzilishi",
+              "group": null
+            },
+            {
+              "id": "7.2",
+              "title": "Metodlar: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+              "group": null
+            },
+            {
+              "id": "7.3",
+              "title": "Xavfsiz va idempotent metodlar",
+              "group": null
+            },
+            {
+              "id": "7.4",
+              "title": "Status kodlar: 1xx–5xx",
+              "group": null
+            },
+            {
+              "id": "7.5",
+              "title": "Headerlar",
+              "group": null
+            },
+            {
+              "id": "7.6",
+              "title": "Body va Content-Type",
+              "group": null
+            },
+            {
+              "id": "7.7",
+              "title": "Content negotiation",
+              "group": null
+            },
+            {
+              "id": "7.8",
+              "title": "Query, path va form parametrlari",
+              "group": null
+            },
+            {
+              "id": "7.9",
+              "title": "multipart/form-data",
+              "group": null
+            },
+            {
+              "id": "7.10",
+              "title": "Cookie",
+              "group": null
+            },
+            {
+              "id": "7.11",
+              "title": "Keep-alive",
+              "group": null
+            },
+            {
+              "id": "7.12",
+              "title": "Chunked transfer",
+              "group": null
+            },
+            {
+              "id": "7.13",
+              "title": "Siqish: gzip, Brotli, zstd",
+              "group": null
+            },
+            {
+              "id": "7.14",
+              "title": "Range so'rovlar",
+              "group": null
+            },
+            {
+              "id": "7.15",
+              "title": "Redirect",
+              "group": null
+            },
+            {
+              "id": "7.16",
+              "title": "Cache-Control",
+              "group": "HTTP keshlash"
+            },
+            {
+              "id": "7.17",
+              "title": "ETag",
+              "group": "HTTP keshlash"
+            },
+            {
+              "id": "7.18",
+              "title": "Last-Modified",
+              "group": "HTTP keshlash"
+            },
+            {
+              "id": "7.19",
+              "title": "Vary",
+              "group": "HTTP keshlash"
+            },
+            {
+              "id": "7.20",
+              "title": "HTTP/1.1",
+              "group": "Versiyalar va himoya"
+            },
+            {
+              "id": "7.21",
+              "title": "HTTP/2",
+              "group": "Versiyalar va himoya"
+            },
+            {
+              "id": "7.22",
+              "title": "HTTP/3",
+              "group": "Versiyalar va himoya"
+            },
+            {
+              "id": "7.23",
+              "title": "HTTPS",
+              "group": "Versiyalar va himoya"
+            },
+            {
+              "id": "7.24",
+              "title": "TLS handshake",
+              "group": "Versiyalar va himoya"
+            },
+            {
+              "id": "7.25",
+              "title": "TLS sertifikatlar",
+              "group": "Versiyalar va himoya"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "title": "API dizayni",
+          "topics": [
+            {
+              "id": "8.1",
+              "title": "Resurslar va URI dizayni",
+              "group": "REST"
+            },
+            {
+              "id": "8.2",
+              "title": "REST cheklovlari",
+              "group": "REST"
+            },
+            {
+              "id": "8.3",
+              "title": "Richardson maturity model",
+              "group": "REST"
+            },
+            {
+              "id": "8.4",
+              "title": "HATEOAS",
+              "group": "REST"
+            },
+            {
+              "id": "8.5",
+              "title": "CRUD amallari",
+              "group": "REST"
+            },
+            {
+              "id": "8.6",
+              "title": "Offset pagination",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.7",
+              "title": "Cursor pagination",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.8",
+              "title": "Filtrlash va saralash",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.9",
+              "title": "Versiyalash",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.10",
+              "title": "Xato formati: Problem Details (RFC 9457)",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.11",
+              "title": "Idempotency key",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.12",
+              "title": "Bulk amallar",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.13",
+              "title": "Uzoq davom etuvchi operatsiyalar (202 Accepted)",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.14",
+              "title": "Fayl yuklash",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.15",
+              "title": "Presigned URL",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.16",
+              "title": "Rate limit headerlari",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.17",
+              "title": "Orqaga moslik (backward compatibility)",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.18",
+              "title": "Deprecation siyosati",
+              "group": "Amaliyot"
+            },
+            {
+              "id": "8.19",
+              "title": "OpenAPI / Swagger",
+              "group": "Hujjatlash"
+            },
+            {
+              "id": "8.20",
+              "title": "AsyncAPI",
+              "group": "Hujjatlash"
+            },
+            {
+              "id": "8.21",
+              "title": "API-first yondashuv",
+              "group": "Hujjatlash"
+            },
+            {
+              "id": "8.22",
+              "title": "Postman / Insomnia / Bruno",
+              "group": "Hujjatlash"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "title": "API uslublari va real vaqt",
+          "topics": [
+            {
+              "id": "9.1",
+              "title": "Schema",
+              "group": "GraphQL"
+            },
+            {
+              "id": "9.2",
+              "title": "Query",
+              "group": "GraphQL"
+            },
+            {
+              "id": "9.3",
+              "title": "Mutation",
+              "group": "GraphQL"
+            },
+            {
+              "id": "9.4",
+              "title": "Subscription",
+              "group": "GraphQL"
+            },
+            {
+              "id": "9.5",
+              "title": "Resolver",
+              "group": "GraphQL"
+            },
+            {
+              "id": "9.6",
+              "title": "N+1 muammosi va DataLoader",
+              "group": "GraphQL"
+            },
+            {
+              "id": "9.7",
+              "title": "Federation",
+              "group": "GraphQL"
+            },
+            {
+              "id": "9.8",
+              "title": "gRPC",
+              "group": "RPC"
+            },
+            {
+              "id": "9.9",
+              "title": "Protocol Buffers",
+              "group": "RPC"
+            },
+            {
+              "id": "9.10",
+              "title": "gRPC streaming turlari",
+              "group": "RPC"
+            },
+            {
+              "id": "9.11",
+              "title": "JSON-RPC",
+              "group": "RPC"
+            },
+            {
+              "id": "9.12",
+              "title": "SOAP",
+              "group": "RPC"
+            },
+            {
+              "id": "9.13",
+              "title": "Short polling",
+              "group": "Real vaqt"
+            },
+            {
+              "id": "9.14",
+              "title": "Long polling",
+              "group": "Real vaqt"
+            },
+            {
+              "id": "9.15",
+              "title": "Server-Sent Events",
+              "group": "Real vaqt"
+            },
+            {
+              "id": "9.16",
+              "title": "WebSocket",
+              "group": "Real vaqt"
+            },
+            {
+              "id": "9.17",
+              "title": "WebRTC",
+              "group": "Real vaqt"
+            },
+            {
+              "id": "9.18",
+              "title": "Webhook",
+              "group": "Real vaqt"
+            },
+            {
+              "id": "9.19",
+              "title": "Webhook imzosini tekshirish",
+              "group": "Real vaqt"
+            },
+            {
+              "id": "9.20",
+              "title": "JSON",
+              "group": "Ma'lumot formatlari"
+            },
+            {
+              "id": "9.21",
+              "title": "XML",
+              "group": "Ma'lumot formatlari"
+            },
+            {
+              "id": "9.22",
+              "title": "YAML",
+              "group": "Ma'lumot formatlari"
+            },
+            {
+              "id": "9.23",
+              "title": "Protobuf",
+              "group": "Ma'lumot formatlari"
+            },
+            {
+              "id": "9.24",
+              "title": "Avro",
+              "group": "Ma'lumot formatlari"
+            },
+            {
+              "id": "9.25",
+              "title": "MessagePack",
+              "group": "Ma'lumot formatlari"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Ma'lumotlar bazalari",
+      "sections": [
+        {
+          "id": 10,
+          "title": "Relyatsion bazalar va SQL",
+          "topics": [
+            {
+              "id": "10.1",
+              "title": "PostgreSQL",
+              "group": "DBMS"
+            },
+            {
+              "id": "10.2",
+              "title": "MySQL",
+              "group": "DBMS"
+            },
+            {
+              "id": "10.3",
+              "title": "MariaDB",
+              "group": "DBMS"
+            },
+            {
+              "id": "10.4",
+              "title": "SQLite",
+              "group": "DBMS"
+            },
+            {
+              "id": "10.5",
+              "title": "Microsoft SQL Server",
+              "group": "DBMS"
+            },
+            {
+              "id": "10.6",
+              "title": "Oracle",
+              "group": "DBMS"
+            },
+            {
+              "id": "10.7",
+              "title": "SELECT",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.8",
+              "title": "INSERT, UPDATE, DELETE",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.9",
+              "title": "WHERE",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.10",
+              "title": "ORDER BY, LIMIT",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.11",
+              "title": "GROUP BY va HAVING",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.12",
+              "title": "Agregat funksiyalar",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.13",
+              "title": "INNER, LEFT, RIGHT, FULL JOIN",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.14",
+              "title": "CROSS va SELF JOIN",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.15",
+              "title": "UNION, INTERSECT, EXCEPT",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.16",
+              "title": "Subquery",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.17",
+              "title": "NULL semantikasi",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.18",
+              "title": "DDL, DML, DCL, TCL",
+              "group": "SQL asoslari"
+            },
+            {
+              "id": "10.19",
+              "title": "CTE (WITH)",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.20",
+              "title": "Rekursiv CTE",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.21",
+              "title": "Window funksiyalar",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.22",
+              "title": "UPSERT",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.23",
+              "title": "View",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.24",
+              "title": "Materialized view",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.25",
+              "title": "Stored procedure",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.26",
+              "title": "Trigger",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.27",
+              "title": "JSON ustunlar",
+              "group": "Kengaytirilgan SQL"
+            },
+            {
+              "id": "10.28",
+              "title": "Full-text search",
+              "group": "Kengaytirilgan SQL"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "title": "Ma'lumotlarni modellashtirish",
+          "topics": [
+            {
+              "id": "11.1",
+              "title": "ER diagramma",
+              "group": null
+            },
+            {
+              "id": "11.2",
+              "title": "Primary key",
+              "group": null
+            },
+            {
+              "id": "11.3",
+              "title": "Foreign key",
+              "group": null
+            },
+            {
+              "id": "11.4",
+              "title": "Composite key",
+              "group": null
+            },
+            {
+              "id": "11.5",
+              "title": "Unique, Check, Not Null cheklovlari",
+              "group": null
+            },
+            {
+              "id": "11.6",
+              "title": "One-to-one, one-to-many, many-to-many",
+              "group": null
+            },
+            {
+              "id": "11.7",
+              "title": "Normalizatsiya: 1NF, 2NF, 3NF, BCNF",
+              "group": null
+            },
+            {
+              "id": "11.8",
+              "title": "Denormalizatsiya",
+              "group": null
+            },
+            {
+              "id": "11.9",
+              "title": "ID tanlash: auto-increment, UUID, ULID, Snowflake",
+              "group": null
+            },
+            {
+              "id": "11.10",
+              "title": "Soft delete",
+              "group": null
+            },
+            {
+              "id": "11.11",
+              "title": "Audit jadvallari",
+              "group": null
+            },
+            {
+              "id": "11.12",
+              "title": "Vaqt va timezone saqlash",
+              "group": null
+            },
+            {
+              "id": "11.13",
+              "title": "Pul qiymatlarini saqlash",
+              "group": null
+            },
+            {
+              "id": "11.14",
+              "title": "Ierarxik ma'lumotlarni saqlash",
+              "group": null
+            },
+            {
+              "id": "11.15",
+              "title": "Multi-tenancy modellari",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "title": "Tranzaksiyalar va unumdorlik",
+          "topics": [
+            {
+              "id": "12.1",
+              "title": "ACID",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.2",
+              "title": "Izolyatsiya darajalari",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.3",
+              "title": "Dirty read",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.4",
+              "title": "Non-repeatable read",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.5",
+              "title": "Phantom read",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.6",
+              "title": "Lost update",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.7",
+              "title": "Write skew",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.8",
+              "title": "MVCC",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.9",
+              "title": "Optimistic locking",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.10",
+              "title": "Pessimistic locking",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.11",
+              "title": "SELECT FOR UPDATE",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.12",
+              "title": "Baza deadlock'lari",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.13",
+              "title": "Savepoint",
+              "group": "Tranzaksiyalar"
+            },
+            {
+              "id": "12.14",
+              "title": "B-tree indeks",
+              "group": "Indekslar"
+            },
+            {
+              "id": "12.15",
+              "title": "Hash indeks",
+              "group": "Indekslar"
+            },
+            {
+              "id": "12.16",
+              "title": "GIN va GiST",
+              "group": "Indekslar"
+            },
+            {
+              "id": "12.17",
+              "title": "Composite indeks",
+              "group": "Indekslar"
+            },
+            {
+              "id": "12.18",
+              "title": "Covering indeks",
+              "group": "Indekslar"
+            },
+            {
+              "id": "12.19",
+              "title": "Partial indeks",
+              "group": "Indekslar"
+            },
+            {
+              "id": "12.20",
+              "title": "Indeksning yozishga ta'siri",
+              "group": "Indekslar"
+            },
+            {
+              "id": "12.21",
+              "title": "EXPLAIN / EXPLAIN ANALYZE",
+              "group": "Optimallashtirish"
+            },
+            {
+              "id": "12.22",
+              "title": "Query planner",
+              "group": "Optimallashtirish"
+            },
+            {
+              "id": "12.23",
+              "title": "N+1 muammosi",
+              "group": "Optimallashtirish"
+            },
+            {
+              "id": "12.24",
+              "title": "Slow query log",
+              "group": "Optimallashtirish"
+            },
+            {
+              "id": "12.25",
+              "title": "Connection pooling",
+              "group": "Optimallashtirish"
+            },
+            {
+              "id": "12.26",
+              "title": "Prepared statement",
+              "group": "Optimallashtirish"
+            },
+            {
+              "id": "12.27",
+              "title": "VACUUM va statistikalar",
+              "group": "Optimallashtirish"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "title": "Bazani masshtablash va boshqarish",
+          "topics": [
+            {
+              "id": "13.1",
+              "title": "Primary-replica replikatsiya",
+              "group": null
+            },
+            {
+              "id": "13.2",
+              "title": "Multi-primary replikatsiya",
+              "group": null
+            },
+            {
+              "id": "13.3",
+              "title": "Sinxron va asinxron replikatsiya",
+              "group": null
+            },
+            {
+              "id": "13.4",
+              "title": "Replication lag",
+              "group": null
+            },
+            {
+              "id": "13.5",
+              "title": "Partitioning",
+              "group": null
+            },
+            {
+              "id": "13.6",
+              "title": "Sharding",
+              "group": null
+            },
+            {
+              "id": "13.7",
+              "title": "Shard key tanlash",
+              "group": null
+            },
+            {
+              "id": "13.8",
+              "title": "Read replica",
+              "group": null
+            },
+            {
+              "id": "13.9",
+              "title": "Failover",
+              "group": null
+            },
+            {
+              "id": "13.10",
+              "title": "WAL",
+              "group": null
+            },
+            {
+              "id": "13.11",
+              "title": "Backup va restore",
+              "group": null
+            },
+            {
+              "id": "13.12",
+              "title": "Point-in-time recovery",
+              "group": null
+            },
+            {
+              "id": "13.13",
+              "title": "Sxema migratsiyalari",
+              "group": null
+            },
+            {
+              "id": "13.14",
+              "title": "Zero-downtime migratsiya (expand-contract)",
+              "group": null
+            },
+            {
+              "id": "13.15",
+              "title": "Change Data Capture",
+              "group": null
+            },
+            {
+              "id": "13.16",
+              "title": "ORM",
+              "group": null
+            },
+            {
+              "id": "13.17",
+              "title": "Query builder",
+              "group": null
+            },
+            {
+              "id": "13.18",
+              "title": "OLTP va OLAP",
+              "group": null
+            },
+            {
+              "id": "13.19",
+              "title": "Data warehouse",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "title": "NoSQL va maxsus bazalar",
+          "topics": [
+            {
+              "id": "14.1",
+              "title": "MongoDB",
+              "group": "Hujjatli"
+            },
+            {
+              "id": "14.2",
+              "title": "Couchbase",
+              "group": "Hujjatli"
+            },
+            {
+              "id": "14.3",
+              "title": "Firestore",
+              "group": "Hujjatli"
+            },
+            {
+              "id": "14.4",
+              "title": "Redis",
+              "group": "Key-value"
+            },
+            {
+              "id": "14.5",
+              "title": "Valkey",
+              "group": "Key-value"
+            },
+            {
+              "id": "14.6",
+              "title": "DynamoDB",
+              "group": "Key-value"
+            },
+            {
+              "id": "14.7",
+              "title": "etcd",
+              "group": "Key-value"
+            },
+            {
+              "id": "14.8",
+              "title": "Cassandra",
+              "group": "Wide-column"
+            },
+            {
+              "id": "14.9",
+              "title": "ScyllaDB",
+              "group": "Wide-column"
+            },
+            {
+              "id": "14.10",
+              "title": "HBase",
+              "group": "Wide-column"
+            },
+            {
+              "id": "14.11",
+              "title": "Neo4j",
+              "group": "Graf"
+            },
+            {
+              "id": "14.12",
+              "title": "InfluxDB",
+              "group": "Time-series"
+            },
+            {
+              "id": "14.13",
+              "title": "TimescaleDB",
+              "group": "Time-series"
+            },
+            {
+              "id": "14.14",
+              "title": "Elasticsearch",
+              "group": "Qidiruv"
+            },
+            {
+              "id": "14.15",
+              "title": "OpenSearch",
+              "group": "Qidiruv"
+            },
+            {
+              "id": "14.16",
+              "title": "Meilisearch",
+              "group": "Qidiruv"
+            },
+            {
+              "id": "14.17",
+              "title": "Inverted index",
+              "group": "Qidiruv"
+            },
+            {
+              "id": "14.18",
+              "title": "Relevance va BM25",
+              "group": "Qidiruv"
+            },
+            {
+              "id": "14.19",
+              "title": "pgvector",
+              "group": "Vektor"
+            },
+            {
+              "id": "14.20",
+              "title": "Qdrant",
+              "group": "Vektor"
+            },
+            {
+              "id": "14.21",
+              "title": "Milvus",
+              "group": "Vektor"
+            },
+            {
+              "id": "14.22",
+              "title": "Embedding va similarity search",
+              "group": "Vektor"
+            },
+            {
+              "id": "14.23",
+              "title": "ClickHouse",
+              "group": "Analitik"
+            },
+            {
+              "id": "14.24",
+              "title": "BigQuery",
+              "group": "Analitik"
+            },
+            {
+              "id": "14.25",
+              "title": "Snowflake",
+              "group": "Analitik"
+            },
+            {
+              "id": "14.26",
+              "title": "Amazon S3",
+              "group": "Obyekt xotirasi"
+            },
+            {
+              "id": "14.27",
+              "title": "MinIO",
+              "group": "Obyekt xotirasi"
+            },
+            {
+              "id": "14.28",
+              "title": "SQL va NoSQL orasida tanlash",
+              "group": null
+            },
+            {
+              "id": "14.29",
+              "title": "BASE",
+              "group": null
+            },
+            {
+              "id": "14.30",
+              "title": "NewSQL / distributed SQL",
+              "group": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Kesh, navbat va asinxronlik",
+      "sections": [
+        {
+          "id": 15,
+          "title": "Keshlash",
+          "topics": [
+            {
+              "id": "15.1",
+              "title": "Brauzer keshi",
+              "group": "Qatlamlar"
+            },
+            {
+              "id": "15.2",
+              "title": "CDN",
+              "group": "Qatlamlar"
+            },
+            {
+              "id": "15.3",
+              "title": "Reverse proxy keshi",
+              "group": "Qatlamlar"
+            },
+            {
+              "id": "15.4",
+              "title": "Ilova ichidagi kesh",
+              "group": "Qatlamlar"
+            },
+            {
+              "id": "15.5",
+              "title": "Distributed kesh",
+              "group": "Qatlamlar"
+            },
+            {
+              "id": "15.6",
+              "title": "Baza keshi",
+              "group": "Qatlamlar"
+            },
+            {
+              "id": "15.7",
+              "title": "Cache-aside",
+              "group": "Strategiyalar"
+            },
+            {
+              "id": "15.8",
+              "title": "Read-through",
+              "group": "Strategiyalar"
+            },
+            {
+              "id": "15.9",
+              "title": "Write-through",
+              "group": "Strategiyalar"
+            },
+            {
+              "id": "15.10",
+              "title": "Write-behind",
+              "group": "Strategiyalar"
+            },
+            {
+              "id": "15.11",
+              "title": "Refresh-ahead",
+              "group": "Strategiyalar"
+            },
+            {
+              "id": "15.12",
+              "title": "TTL",
+              "group": "Boshqarish"
+            },
+            {
+              "id": "15.13",
+              "title": "LRU, LFU, FIFO",
+              "group": "Boshqarish"
+            },
+            {
+              "id": "15.14",
+              "title": "Kesh invalidatsiyasi",
+              "group": "Boshqarish"
+            },
+            {
+              "id": "15.15",
+              "title": "Cache stampede",
+              "group": "Boshqarish"
+            },
+            {
+              "id": "15.16",
+              "title": "Cache penetration",
+              "group": "Boshqarish"
+            },
+            {
+              "id": "15.17",
+              "title": "Cache avalanche",
+              "group": "Boshqarish"
+            },
+            {
+              "id": "15.18",
+              "title": "Hot key",
+              "group": "Boshqarish"
+            },
+            {
+              "id": "15.19",
+              "title": "Ma'lumot turlari",
+              "group": "Redis"
+            },
+            {
+              "id": "15.20",
+              "title": "Pub/Sub",
+              "group": "Redis"
+            },
+            {
+              "id": "15.21",
+              "title": "Streams",
+              "group": "Redis"
+            },
+            {
+              "id": "15.22",
+              "title": "RDB va AOF",
+              "group": "Redis"
+            },
+            {
+              "id": "15.23",
+              "title": "Lua skriptlar",
+              "group": "Redis"
+            },
+            {
+              "id": "15.24",
+              "title": "Sentinel",
+              "group": "Redis"
+            },
+            {
+              "id": "15.25",
+              "title": "Cluster",
+              "group": "Redis"
+            },
+            {
+              "id": "15.26",
+              "title": "Distributed lock",
+              "group": "Redis"
+            },
+            {
+              "id": "15.27",
+              "title": "Memcached",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "title": "Xabar brokerlari",
+          "topics": [
+            {
+              "id": "16.1",
+              "title": "Message queue",
+              "group": null
+            },
+            {
+              "id": "16.2",
+              "title": "Publish/subscribe",
+              "group": null
+            },
+            {
+              "id": "16.3",
+              "title": "Event streaming",
+              "group": null
+            },
+            {
+              "id": "16.4",
+              "title": "RabbitMQ",
+              "group": "Brokerlar"
+            },
+            {
+              "id": "16.5",
+              "title": "Apache Kafka",
+              "group": "Brokerlar"
+            },
+            {
+              "id": "16.6",
+              "title": "NATS",
+              "group": "Brokerlar"
+            },
+            {
+              "id": "16.7",
+              "title": "Amazon SQS / SNS",
+              "group": "Brokerlar"
+            },
+            {
+              "id": "16.8",
+              "title": "Google Pub/Sub",
+              "group": "Brokerlar"
+            },
+            {
+              "id": "16.9",
+              "title": "Redis Streams",
+              "group": "Brokerlar"
+            },
+            {
+              "id": "16.10",
+              "title": "Apache Pulsar",
+              "group": "Brokerlar"
+            },
+            {
+              "id": "16.11",
+              "title": "Topic",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.12",
+              "title": "Partition",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.13",
+              "title": "Offset",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.14",
+              "title": "Consumer group",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.15",
+              "title": "Rebalancing",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.16",
+              "title": "Replikatsiya va ISR",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.17",
+              "title": "Schema Registry",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.18",
+              "title": "Log compaction",
+              "group": "Kafka"
+            },
+            {
+              "id": "16.19",
+              "title": "Exchange turlari",
+              "group": "RabbitMQ"
+            },
+            {
+              "id": "16.20",
+              "title": "Queue",
+              "group": "RabbitMQ"
+            },
+            {
+              "id": "16.21",
+              "title": "Binding va routing key",
+              "group": "RabbitMQ"
+            },
+            {
+              "id": "16.22",
+              "title": "Acknowledgement",
+              "group": "RabbitMQ"
+            },
+            {
+              "id": "16.23",
+              "title": "Prefetch",
+              "group": "RabbitMQ"
+            },
+            {
+              "id": "16.24",
+              "title": "At-most-once",
+              "group": "Kafolatlar"
+            },
+            {
+              "id": "16.25",
+              "title": "At-least-once",
+              "group": "Kafolatlar"
+            },
+            {
+              "id": "16.26",
+              "title": "Exactly-once semantikasi",
+              "group": "Kafolatlar"
+            },
+            {
+              "id": "16.27",
+              "title": "Xabarlar tartibi",
+              "group": "Kafolatlar"
+            },
+            {
+              "id": "16.28",
+              "title": "Dead letter queue",
+              "group": "Kafolatlar"
+            },
+            {
+              "id": "16.29",
+              "title": "Idempotent consumer",
+              "group": "Kafolatlar"
+            },
+            {
+              "id": "16.30",
+              "title": "Backpressure",
+              "group": "Kafolatlar"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "title": "Fon vazifalari",
+          "topics": [
+            {
+              "id": "17.1",
+              "title": "Background job",
+              "group": null
+            },
+            {
+              "id": "17.2",
+              "title": "Worker",
+              "group": null
+            },
+            {
+              "id": "17.3",
+              "title": "Job queue",
+              "group": null
+            },
+            {
+              "id": "17.4",
+              "title": "Cron va rejalashtirilgan vazifalar",
+              "group": null
+            },
+            {
+              "id": "17.5",
+              "title": "Retry va exponential backoff",
+              "group": null
+            },
+            {
+              "id": "17.6",
+              "title": "Jitter",
+              "group": null
+            },
+            {
+              "id": "17.7",
+              "title": "Batch processing",
+              "group": null
+            },
+            {
+              "id": "17.8",
+              "title": "Stream processing",
+              "group": null
+            },
+            {
+              "id": "17.9",
+              "title": "Workflow orkestratsiyasi: Temporal, Airflow",
+              "group": null
+            },
+            {
+              "id": "17.10",
+              "title": "Vazifa takror bajarilishining oldini olish",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "title": "Concurrency",
+          "topics": [
+            {
+              "id": "18.1",
+              "title": "Concurrency va parallelism",
+              "group": null
+            },
+            {
+              "id": "18.2",
+              "title": "Multithreading",
+              "group": null
+            },
+            {
+              "id": "18.3",
+              "title": "Event loop",
+              "group": null
+            },
+            {
+              "id": "18.4",
+              "title": "Async/await",
+              "group": null
+            },
+            {
+              "id": "18.5",
+              "title": "Actor modeli",
+              "group": null
+            },
+            {
+              "id": "18.6",
+              "title": "CSP",
+              "group": null
+            },
+            {
+              "id": "18.7",
+              "title": "Thread pool",
+              "group": null
+            },
+            {
+              "id": "18.8",
+              "title": "Race condition",
+              "group": null
+            },
+            {
+              "id": "18.9",
+              "title": "Mutex",
+              "group": null
+            },
+            {
+              "id": "18.10",
+              "title": "Semaphore",
+              "group": null
+            },
+            {
+              "id": "18.11",
+              "title": "Atomic amallar",
+              "group": null
+            },
+            {
+              "id": "18.12",
+              "title": "Deadlock",
+              "group": null
+            },
+            {
+              "id": "18.13",
+              "title": "Livelock",
+              "group": null
+            },
+            {
+              "id": "18.14",
+              "title": "Starvation",
+              "group": null
+            },
+            {
+              "id": "18.15",
+              "title": "Thread safety",
+              "group": null
+            },
+            {
+              "id": "18.16",
+              "title": "Immutability",
+              "group": null
+            },
+            {
+              "id": "18.17",
+              "title": "CPU-bound va I/O-bound vazifalar",
+              "group": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Xavfsizlik",
+      "sections": [
+        {
+          "id": 19,
+          "title": "Autentifikatsiya va avtorizatsiya",
+          "topics": [
+            {
+              "id": "19.1",
+              "title": "Autentifikatsiya va avtorizatsiya farqi",
+              "group": null
+            },
+            {
+              "id": "19.2",
+              "title": "Basic auth",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.3",
+              "title": "Session va cookie",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.4",
+              "title": "Token asosidagi auth",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.5",
+              "title": "JWT",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.6",
+              "title": "Access va refresh token",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.7",
+              "title": "Token bekor qilish va rotatsiya",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.8",
+              "title": "API key",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.9",
+              "title": "OAuth 2.0",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.10",
+              "title": "PKCE",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.11",
+              "title": "OpenID Connect",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.12",
+              "title": "SAML",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.13",
+              "title": "SSO",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.14",
+              "title": "MFA / TOTP",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.15",
+              "title": "Passkey / WebAuthn",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.16",
+              "title": "mTLS",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.17",
+              "title": "Parolni tiklash oqimi",
+              "group": "Autentifikatsiya"
+            },
+            {
+              "id": "19.18",
+              "title": "RBAC",
+              "group": "Avtorizatsiya"
+            },
+            {
+              "id": "19.19",
+              "title": "ABAC",
+              "group": "Avtorizatsiya"
+            },
+            {
+              "id": "19.20",
+              "title": "ReBAC",
+              "group": "Avtorizatsiya"
+            },
+            {
+              "id": "19.21",
+              "title": "ACL",
+              "group": "Avtorizatsiya"
+            },
+            {
+              "id": "19.22",
+              "title": "Scope",
+              "group": "Avtorizatsiya"
+            },
+            {
+              "id": "19.23",
+              "title": "Least privilege",
+              "group": "Avtorizatsiya"
+            },
+            {
+              "id": "19.24",
+              "title": "Policy as code: OPA",
+              "group": "Avtorizatsiya"
+            },
+            {
+              "id": "19.25",
+              "title": "Keycloak",
+              "group": "Vositalar"
+            },
+            {
+              "id": "19.26",
+              "title": "Auth0",
+              "group": "Vositalar"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "title": "Kriptografiya amaliyoti",
+          "topics": [
+            {
+              "id": "20.1",
+              "title": "Xeshlash",
+              "group": null
+            },
+            {
+              "id": "20.2",
+              "title": "Parol xeshlash: Argon2, bcrypt, scrypt",
+              "group": null
+            },
+            {
+              "id": "20.3",
+              "title": "Salt va pepper",
+              "group": null
+            },
+            {
+              "id": "20.4",
+              "title": "HMAC",
+              "group": null
+            },
+            {
+              "id": "20.5",
+              "title": "Simmetrik shifrlash: AES-GCM",
+              "group": null
+            },
+            {
+              "id": "20.6",
+              "title": "Asimmetrik shifrlash: RSA, ECC",
+              "group": null
+            },
+            {
+              "id": "20.7",
+              "title": "Raqamli imzo",
+              "group": null
+            },
+            {
+              "id": "20.8",
+              "title": "Kalit almashish: ECDH",
+              "group": null
+            },
+            {
+              "id": "20.9",
+              "title": "PKI va sertifikat zanjiri",
+              "group": null
+            },
+            {
+              "id": "20.10",
+              "title": "Encryption at rest",
+              "group": null
+            },
+            {
+              "id": "20.11",
+              "title": "Encryption in transit",
+              "group": null
+            },
+            {
+              "id": "20.12",
+              "title": "Envelope encryption",
+              "group": null
+            },
+            {
+              "id": "20.13",
+              "title": "KMS va HSM",
+              "group": null
+            },
+            {
+              "id": "20.14",
+              "title": "Kalit rotatsiyasi",
+              "group": null
+            },
+            {
+              "id": "20.15",
+              "title": "Postkvant kriptografiya: ML-KEM, ML-DSA",
+              "group": null
+            },
+            {
+              "id": "20.16",
+              "title": "Encoding, xeshlash va shifrlash farqi",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "title": "Veb xavfsizlik",
+          "topics": [
+            {
+              "id": "21.1",
+              "title": "SQL injection",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.2",
+              "title": "NoSQL injection",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.3",
+              "title": "Command injection",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.4",
+              "title": "XSS",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.5",
+              "title": "CSRF",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.6",
+              "title": "SSRF",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.7",
+              "title": "Broken access control",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.8",
+              "title": "IDOR / BOLA",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.9",
+              "title": "Path traversal",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.10",
+              "title": "Insecure deserialization",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.11",
+              "title": "XXE",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.12",
+              "title": "Clickjacking",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.13",
+              "title": "Mass assignment",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.14",
+              "title": "Brute force va credential stuffing",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.15",
+              "title": "DoS va DDoS",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.16",
+              "title": "Man-in-the-middle",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.17",
+              "title": "Supply chain hujumlari",
+              "group": "Hujumlar"
+            },
+            {
+              "id": "21.18",
+              "title": "Input validatsiya",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.19",
+              "title": "Output encoding",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.20",
+              "title": "CORS",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.21",
+              "title": "Content Security Policy",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.22",
+              "title": "HSTS",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.23",
+              "title": "Security headerlar",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.24",
+              "title": "Cookie bayroqlari: HttpOnly, Secure, SameSite",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.25",
+              "title": "Rate limiting",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.26",
+              "title": "WAF",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.27",
+              "title": "Secrets management",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.28",
+              "title": "Bog'liqliklarni skanerlash",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.29",
+              "title": "Audit log",
+              "group": "Himoya"
+            },
+            {
+              "id": "21.30",
+              "title": "OWASP Top 10",
+              "group": "Jarayon"
+            },
+            {
+              "id": "21.31",
+              "title": "OWASP API Security Top 10",
+              "group": "Jarayon"
+            },
+            {
+              "id": "21.32",
+              "title": "Threat modeling",
+              "group": "Jarayon"
+            },
+            {
+              "id": "21.33",
+              "title": "SAST va DAST",
+              "group": "Jarayon"
+            },
+            {
+              "id": "21.34",
+              "title": "Penetration testing",
+              "group": "Jarayon"
+            },
+            {
+              "id": "21.35",
+              "title": "Shaxsiy ma'lumotlar himoyasi va GDPR",
+              "group": "Jarayon"
+            },
+            {
+              "id": "21.36",
+              "title": "Zero trust",
+              "group": "Jarayon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "title": "Arxitektura va tizim dizayni",
+      "sections": [
+        {
+          "id": 22,
+          "title": "Toza kod va dizayn",
+          "topics": [
+            {
+              "id": "22.1",
+              "title": "SOLID",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.2",
+              "title": "DRY",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.3",
+              "title": "KISS",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.4",
+              "title": "YAGNI",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.5",
+              "title": "Separation of concerns",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.6",
+              "title": "Cohesion va coupling",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.7",
+              "title": "Law of Demeter",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.8",
+              "title": "Dependency injection",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.9",
+              "title": "Inversion of control",
+              "group": "Prinsiplar"
+            },
+            {
+              "id": "22.10",
+              "title": "Singleton",
+              "group": "Yaratuvchi patternlar"
+            },
+            {
+              "id": "22.11",
+              "title": "Factory Method",
+              "group": "Yaratuvchi patternlar"
+            },
+            {
+              "id": "22.12",
+              "title": "Abstract Factory",
+              "group": "Yaratuvchi patternlar"
+            },
+            {
+              "id": "22.13",
+              "title": "Builder",
+              "group": "Yaratuvchi patternlar"
+            },
+            {
+              "id": "22.14",
+              "title": "Prototype",
+              "group": "Yaratuvchi patternlar"
+            },
+            {
+              "id": "22.15",
+              "title": "Adapter",
+              "group": "Strukturaviy patternlar"
+            },
+            {
+              "id": "22.16",
+              "title": "Decorator",
+              "group": "Strukturaviy patternlar"
+            },
+            {
+              "id": "22.17",
+              "title": "Facade",
+              "group": "Strukturaviy patternlar"
+            },
+            {
+              "id": "22.18",
+              "title": "Proxy",
+              "group": "Strukturaviy patternlar"
+            },
+            {
+              "id": "22.19",
+              "title": "Composite",
+              "group": "Strukturaviy patternlar"
+            },
+            {
+              "id": "22.20",
+              "title": "Bridge",
+              "group": "Strukturaviy patternlar"
+            },
+            {
+              "id": "22.21",
+              "title": "Flyweight",
+              "group": "Strukturaviy patternlar"
+            },
+            {
+              "id": "22.22",
+              "title": "Strategy",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.23",
+              "title": "Observer",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.24",
+              "title": "Command",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.25",
+              "title": "Chain of Responsibility",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.26",
+              "title": "State",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.27",
+              "title": "Template Method",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.28",
+              "title": "Iterator",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.29",
+              "title": "Mediator",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.30",
+              "title": "Visitor",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.31",
+              "title": "Memento",
+              "group": "Xulqiy patternlar"
+            },
+            {
+              "id": "22.32",
+              "title": "Refactoring",
+              "group": null
+            },
+            {
+              "id": "22.33",
+              "title": "Code smell",
+              "group": null
+            },
+            {
+              "id": "22.34",
+              "title": "Texnik qarz",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "title": "Ilova arxitekturasi",
+          "topics": [
+            {
+              "id": "23.1",
+              "title": "Monolit",
+              "group": "Uslublar"
+            },
+            {
+              "id": "23.2",
+              "title": "Modular monolit",
+              "group": "Uslublar"
+            },
+            {
+              "id": "23.3",
+              "title": "Mikroservislar",
+              "group": "Uslublar"
+            },
+            {
+              "id": "23.4",
+              "title": "SOA",
+              "group": "Uslublar"
+            },
+            {
+              "id": "23.5",
+              "title": "Serverless",
+              "group": "Uslublar"
+            },
+            {
+              "id": "23.6",
+              "title": "Event-driven arxitektura",
+              "group": "Uslublar"
+            },
+            {
+              "id": "23.7",
+              "title": "MVC",
+              "group": "Ichki tuzilish"
+            },
+            {
+              "id": "23.8",
+              "title": "Qatlamli arxitektura",
+              "group": "Ichki tuzilish"
+            },
+            {
+              "id": "23.9",
+              "title": "Clean Architecture",
+              "group": "Ichki tuzilish"
+            },
+            {
+              "id": "23.10",
+              "title": "Hexagonal arxitektura",
+              "group": "Ichki tuzilish"
+            },
+            {
+              "id": "23.11",
+              "title": "Onion arxitektura",
+              "group": "Ichki tuzilish"
+            },
+            {
+              "id": "23.12",
+              "title": "Vertical slice",
+              "group": "Ichki tuzilish"
+            },
+            {
+              "id": "23.13",
+              "title": "Controller / handler",
+              "group": "Ilova qatlamlari"
+            },
+            {
+              "id": "23.14",
+              "title": "Service layer",
+              "group": "Ilova qatlamlari"
+            },
+            {
+              "id": "23.15",
+              "title": "Repository",
+              "group": "Ilova qatlamlari"
+            },
+            {
+              "id": "23.16",
+              "title": "DTO",
+              "group": "Ilova qatlamlari"
+            },
+            {
+              "id": "23.17",
+              "title": "Middleware",
+              "group": "Ilova qatlamlari"
+            },
+            {
+              "id": "23.18",
+              "title": "Unit of Work",
+              "group": "Ilova qatlamlari"
+            },
+            {
+              "id": "23.19",
+              "title": "Ubiquitous language",
+              "group": "DDD"
+            },
+            {
+              "id": "23.20",
+              "title": "Bounded context",
+              "group": "DDD"
+            },
+            {
+              "id": "23.21",
+              "title": "Entity",
+              "group": "DDD"
+            },
+            {
+              "id": "23.22",
+              "title": "Value object",
+              "group": "DDD"
+            },
+            {
+              "id": "23.23",
+              "title": "Aggregate",
+              "group": "DDD"
+            },
+            {
+              "id": "23.24",
+              "title": "Domain event",
+              "group": "DDD"
+            },
+            {
+              "id": "23.25",
+              "title": "Domain service",
+              "group": "DDD"
+            },
+            {
+              "id": "23.26",
+              "title": "Context mapping",
+              "group": "DDD"
+            },
+            {
+              "id": "23.27",
+              "title": "Anti-corruption layer",
+              "group": "DDD"
+            },
+            {
+              "id": "23.28",
+              "title": "CQRS",
+              "group": null
+            },
+            {
+              "id": "23.29",
+              "title": "Event sourcing",
+              "group": null
+            },
+            {
+              "id": "23.30",
+              "title": "Twelve-Factor App",
+              "group": null
+            },
+            {
+              "id": "23.31",
+              "title": "Architecture Decision Record",
+              "group": null
+            },
+            {
+              "id": "23.32",
+              "title": "C4 modeli",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "title": "Mikroservislar va taqsimlangan tizimlar",
+          "topics": [
+            {
+              "id": "24.1",
+              "title": "API Gateway",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.2",
+              "title": "Backend for Frontend",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.3",
+              "title": "Service discovery",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.4",
+              "title": "Service mesh",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.5",
+              "title": "Sidecar",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.6",
+              "title": "Database per service",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.7",
+              "title": "Saga",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.8",
+              "title": "Transactional outbox",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.9",
+              "title": "Inbox",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.10",
+              "title": "Strangler fig",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.11",
+              "title": "Xoreografiya va orkestratsiya",
+              "group": "Mikroservis patternlari"
+            },
+            {
+              "id": "24.12",
+              "title": "CAP teoremasi",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.13",
+              "title": "PACELC",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.14",
+              "title": "Strong consistency",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.15",
+              "title": "Eventual consistency",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.16",
+              "title": "Two-phase commit",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.17",
+              "title": "Konsensus: Raft, Paxos",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.18",
+              "title": "Leader election",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.19",
+              "title": "Quorum",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.20",
+              "title": "Mantiqiy soatlar: Lamport, vector clock",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.21",
+              "title": "CRDT",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.22",
+              "title": "Gossip protokoli",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.23",
+              "title": "Taqsimlangan hisoblash xatolari (fallacies)",
+              "group": "Nazariya"
+            },
+            {
+              "id": "24.24",
+              "title": "Timeout",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.25",
+              "title": "Retry",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.26",
+              "title": "Circuit breaker",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.27",
+              "title": "Bulkhead",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.28",
+              "title": "Fallback",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.29",
+              "title": "Load shedding",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.30",
+              "title": "Graceful degradation",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.31",
+              "title": "Graceful shutdown",
+              "group": "Bardoshlilik"
+            },
+            {
+              "id": "24.32",
+              "title": "Idempotentlik",
+              "group": "Bardoshlilik"
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "title": "Tizim dizayni",
+          "topics": [
+            {
+              "id": "25.1",
+              "title": "Talablarni aniqlash",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.2",
+              "title": "Yuklamani baholash",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.3",
+              "title": "Vertikal masshtablash",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.4",
+              "title": "Gorizontal masshtablash",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.5",
+              "title": "Autoscaling",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.6",
+              "title": "High availability",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.7",
+              "title": "Fault tolerance",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.8",
+              "title": "Single point of failure",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.9",
+              "title": "Disaster recovery: RPO, RTO",
+              "group": "Asoslar"
+            },
+            {
+              "id": "25.10",
+              "title": "L4 va L7",
+              "group": "Load balancing"
+            },
+            {
+              "id": "25.11",
+              "title": "Round robin",
+              "group": "Load balancing"
+            },
+            {
+              "id": "25.12",
+              "title": "Least connections",
+              "group": "Load balancing"
+            },
+            {
+              "id": "25.13",
+              "title": "IP hash",
+              "group": "Load balancing"
+            },
+            {
+              "id": "25.14",
+              "title": "Health check",
+              "group": "Load balancing"
+            },
+            {
+              "id": "25.15",
+              "title": "Token bucket",
+              "group": "Rate limiting algoritmlari"
+            },
+            {
+              "id": "25.16",
+              "title": "Leaky bucket",
+              "group": "Rate limiting algoritmlari"
+            },
+            {
+              "id": "25.17",
+              "title": "Fixed window",
+              "group": "Rate limiting algoritmlari"
+            },
+            {
+              "id": "25.18",
+              "title": "Sliding window",
+              "group": "Rate limiting algoritmlari"
+            },
+            {
+              "id": "25.19",
+              "title": "URL shortener",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.20",
+              "title": "Chat tizimi",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.21",
+              "title": "News feed",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.22",
+              "title": "Bildirishnoma tizimi",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.23",
+              "title": "To'lov tizimi",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.24",
+              "title": "Fayl saqlash xizmati",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.25",
+              "title": "Video streaming",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.26",
+              "title": "Qidiruv autocomplete",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.27",
+              "title": "Taksi / geolokatsiya xizmati",
+              "group": "Amaliy masalalar"
+            },
+            {
+              "id": "25.28",
+              "title": "Chipta bron qilish",
+              "group": "Amaliy masalalar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "title": "Sifat va unumdorlik",
+      "sections": [
+        {
+          "id": 26,
+          "title": "Testlash",
+          "topics": [
+            {
+              "id": "26.1",
+              "title": "Unit test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.2",
+              "title": "Integration test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.3",
+              "title": "End-to-end test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.4",
+              "title": "Contract test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.5",
+              "title": "API test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.6",
+              "title": "Smoke test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.7",
+              "title": "Regression test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.8",
+              "title": "Acceptance test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.9",
+              "title": "Property-based test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.10",
+              "title": "Fuzzing",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.11",
+              "title": "Mutation test",
+              "group": "Turlari"
+            },
+            {
+              "id": "26.12",
+              "title": "Test piramidasi",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.13",
+              "title": "TDD",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.14",
+              "title": "BDD",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.15",
+              "title": "AAA (Arrange-Act-Assert)",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.16",
+              "title": "Mock, stub, fake, spy",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.17",
+              "title": "Fixture va test ma'lumotlari",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.18",
+              "title": "Testcontainers",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.19",
+              "title": "Code coverage",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.20",
+              "title": "Flaky testlar",
+              "group": "Yondashuvlar"
+            },
+            {
+              "id": "26.21",
+              "title": "Load test",
+              "group": "Yuklama testlari"
+            },
+            {
+              "id": "26.22",
+              "title": "Stress test",
+              "group": "Yuklama testlari"
+            },
+            {
+              "id": "26.23",
+              "title": "Spike test",
+              "group": "Yuklama testlari"
+            },
+            {
+              "id": "26.24",
+              "title": "Soak test",
+              "group": "Yuklama testlari"
+            },
+            {
+              "id": "26.25",
+              "title": "k6",
+              "group": "Yuklama testlari"
+            },
+            {
+              "id": "26.26",
+              "title": "JMeter",
+              "group": "Yuklama testlari"
+            },
+            {
+              "id": "26.27",
+              "title": "Locust",
+              "group": "Yuklama testlari"
+            },
+            {
+              "id": "26.28",
+              "title": "Linter",
+              "group": "Kod sifati"
+            },
+            {
+              "id": "26.29",
+              "title": "Formatter",
+              "group": "Kod sifati"
+            },
+            {
+              "id": "26.30",
+              "title": "Static analysis",
+              "group": "Kod sifati"
+            },
+            {
+              "id": "26.31",
+              "title": "SonarQube",
+              "group": "Kod sifati"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "title": "Unumdorlik",
+          "topics": [
+            {
+              "id": "27.1",
+              "title": "Latency va throughput",
+              "group": null
+            },
+            {
+              "id": "27.2",
+              "title": "Percentile: p50, p95, p99",
+              "group": null
+            },
+            {
+              "id": "27.3",
+              "title": "Amdahl qonuni",
+              "group": null
+            },
+            {
+              "id": "27.4",
+              "title": "Little qonuni",
+              "group": null
+            },
+            {
+              "id": "27.5",
+              "title": "Profiling: CPU va xotira",
+              "group": null
+            },
+            {
+              "id": "27.6",
+              "title": "Flame graph",
+              "group": null
+            },
+            {
+              "id": "27.7",
+              "title": "Benchmark",
+              "group": null
+            },
+            {
+              "id": "27.8",
+              "title": "Memory leak",
+              "group": null
+            },
+            {
+              "id": "27.9",
+              "title": "Bottleneck topish",
+              "group": null
+            },
+            {
+              "id": "27.10",
+              "title": "Lazy va eager loading",
+              "group": null
+            },
+            {
+              "id": "27.11",
+              "title": "Batching",
+              "group": null
+            },
+            {
+              "id": "27.12",
+              "title": "Siqish",
+              "group": null
+            },
+            {
+              "id": "27.13",
+              "title": "Connection reuse",
+              "group": null
+            },
+            {
+              "id": "27.14",
+              "title": "GC sozlash",
+              "group": null
+            },
+            {
+              "id": "27.15",
+              "title": "Capacity planning",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "title": "Kuzatuv va ishonchlilik",
+          "topics": [
+            {
+              "id": "28.1",
+              "title": "Strukturali log",
+              "group": "Loglar"
+            },
+            {
+              "id": "28.2",
+              "title": "Log darajalari",
+              "group": "Loglar"
+            },
+            {
+              "id": "28.3",
+              "title": "Correlation ID",
+              "group": "Loglar"
+            },
+            {
+              "id": "28.4",
+              "title": "ELK / Elastic Stack",
+              "group": "Loglar"
+            },
+            {
+              "id": "28.5",
+              "title": "Loki",
+              "group": "Loglar"
+            },
+            {
+              "id": "28.6",
+              "title": "Prometheus",
+              "group": "Metrikalar"
+            },
+            {
+              "id": "28.7",
+              "title": "Grafana",
+              "group": "Metrikalar"
+            },
+            {
+              "id": "28.8",
+              "title": "Counter, gauge, histogram",
+              "group": "Metrikalar"
+            },
+            {
+              "id": "28.9",
+              "title": "RED metodi",
+              "group": "Metrikalar"
+            },
+            {
+              "id": "28.10",
+              "title": "USE metodi",
+              "group": "Metrikalar"
+            },
+            {
+              "id": "28.11",
+              "title": "Golden signals",
+              "group": "Metrikalar"
+            },
+            {
+              "id": "28.12",
+              "title": "Distributed tracing",
+              "group": "Tracing"
+            },
+            {
+              "id": "28.13",
+              "title": "OpenTelemetry",
+              "group": "Tracing"
+            },
+            {
+              "id": "28.14",
+              "title": "Jaeger",
+              "group": "Tracing"
+            },
+            {
+              "id": "28.15",
+              "title": "Grafana Tempo",
+              "group": "Tracing"
+            },
+            {
+              "id": "28.16",
+              "title": "Xatolar monitoringi: Sentry",
+              "group": null
+            },
+            {
+              "id": "28.17",
+              "title": "Liveness va readiness probe",
+              "group": null
+            },
+            {
+              "id": "28.18",
+              "title": "Alerting",
+              "group": null
+            },
+            {
+              "id": "28.19",
+              "title": "On-call va runbook",
+              "group": null
+            },
+            {
+              "id": "28.20",
+              "title": "SLI",
+              "group": "SRE"
+            },
+            {
+              "id": "28.21",
+              "title": "SLO",
+              "group": "SRE"
+            },
+            {
+              "id": "28.22",
+              "title": "SLA",
+              "group": "SRE"
+            },
+            {
+              "id": "28.23",
+              "title": "Error budget",
+              "group": "SRE"
+            },
+            {
+              "id": "28.24",
+              "title": "Incident management",
+              "group": "SRE"
+            },
+            {
+              "id": "28.25",
+              "title": "Postmortem",
+              "group": "SRE"
+            },
+            {
+              "id": "28.26",
+              "title": "Chaos engineering",
+              "group": "SRE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 8,
+      "title": "DevOps va cloud",
+      "sections": [
+        {
+          "id": 29,
+          "title": "Konteynerlar va orkestratsiya",
+          "topics": [
+            {
+              "id": "29.1",
+              "title": "Image va container",
+              "group": "Docker"
+            },
+            {
+              "id": "29.2",
+              "title": "Dockerfile",
+              "group": "Docker"
+            },
+            {
+              "id": "29.3",
+              "title": "Qatlamlar va kesh",
+              "group": "Docker"
+            },
+            {
+              "id": "29.4",
+              "title": "Multi-stage build",
+              "group": "Docker"
+            },
+            {
+              "id": "29.5",
+              "title": "Volume",
+              "group": "Docker"
+            },
+            {
+              "id": "29.6",
+              "title": "Network",
+              "group": "Docker"
+            },
+            {
+              "id": "29.7",
+              "title": "Docker Compose",
+              "group": "Docker"
+            },
+            {
+              "id": "29.8",
+              "title": "Registry",
+              "group": "Docker"
+            },
+            {
+              "id": "29.9",
+              "title": "Image xavfsizligi",
+              "group": "Docker"
+            },
+            {
+              "id": "29.10",
+              "title": "Namespace va cgroup",
+              "group": "Docker"
+            },
+            {
+              "id": "29.11",
+              "title": "Pod",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.12",
+              "title": "Deployment",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.13",
+              "title": "ReplicaSet",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.14",
+              "title": "StatefulSet",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.15",
+              "title": "DaemonSet",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.16",
+              "title": "Job va CronJob",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.17",
+              "title": "Service",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.18",
+              "title": "Ingress",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.19",
+              "title": "Gateway API",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.20",
+              "title": "ConfigMap",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.21",
+              "title": "Secret",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.22",
+              "title": "Namespace",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.23",
+              "title": "PersistentVolume",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.24",
+              "title": "Requests va limits",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.25",
+              "title": "HPA",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.26",
+              "title": "RBAC",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.27",
+              "title": "Helm",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.28",
+              "title": "Operator",
+              "group": "Kubernetes"
+            },
+            {
+              "id": "29.29",
+              "title": "Virtual mashina va konteyner farqi",
+              "group": null
+            },
+            {
+              "id": "29.30",
+              "title": "Podman",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "title": "CI/CD va deploy",
+          "topics": [
+            {
+              "id": "30.1",
+              "title": "Continuous Integration",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.2",
+              "title": "Continuous Delivery",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.3",
+              "title": "Continuous Deployment",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.4",
+              "title": "Pipeline bosqichlari",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.5",
+              "title": "GitHub Actions",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.6",
+              "title": "GitLab CI",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.7",
+              "title": "Jenkins",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.8",
+              "title": "Artefaktlar",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.9",
+              "title": "Argo CD va GitOps",
+              "group": "CI/CD"
+            },
+            {
+              "id": "30.10",
+              "title": "Rolling update",
+              "group": "Deploy strategiyalari"
+            },
+            {
+              "id": "30.11",
+              "title": "Blue-green",
+              "group": "Deploy strategiyalari"
+            },
+            {
+              "id": "30.12",
+              "title": "Canary",
+              "group": "Deploy strategiyalari"
+            },
+            {
+              "id": "30.13",
+              "title": "Feature flag",
+              "group": "Deploy strategiyalari"
+            },
+            {
+              "id": "30.14",
+              "title": "Rollback",
+              "group": "Deploy strategiyalari"
+            },
+            {
+              "id": "30.15",
+              "title": "Development",
+              "group": "Muhitlar"
+            },
+            {
+              "id": "30.16",
+              "title": "Staging",
+              "group": "Muhitlar"
+            },
+            {
+              "id": "30.17",
+              "title": "Production",
+              "group": "Muhitlar"
+            },
+            {
+              "id": "30.18",
+              "title": "Konfiguratsiyani koddan ajratish",
+              "group": "Muhitlar"
+            },
+            {
+              "id": "30.19",
+              "title": "Terraform",
+              "group": "Infrastructure as Code"
+            },
+            {
+              "id": "30.20",
+              "title": "OpenTofu",
+              "group": "Infrastructure as Code"
+            },
+            {
+              "id": "30.21",
+              "title": "Pulumi",
+              "group": "Infrastructure as Code"
+            },
+            {
+              "id": "30.22",
+              "title": "Ansible",
+              "group": "Infrastructure as Code"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "title": "Veb serverlar va cloud",
+          "topics": [
+            {
+              "id": "31.1",
+              "title": "Nginx",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.2",
+              "title": "Apache HTTP Server",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.3",
+              "title": "Caddy",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.4",
+              "title": "HAProxy",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.5",
+              "title": "Traefik",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.6",
+              "title": "Envoy",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.7",
+              "title": "Forward va reverse proxy",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.8",
+              "title": "TLS termination",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.9",
+              "title": "Let's Encrypt",
+              "group": "Veb serverlar"
+            },
+            {
+              "id": "31.10",
+              "title": "AWS",
+              "group": "Provayderlar"
+            },
+            {
+              "id": "31.11",
+              "title": "Google Cloud",
+              "group": "Provayderlar"
+            },
+            {
+              "id": "31.12",
+              "title": "Microsoft Azure",
+              "group": "Provayderlar"
+            },
+            {
+              "id": "31.13",
+              "title": "DigitalOcean",
+              "group": "Provayderlar"
+            },
+            {
+              "id": "31.14",
+              "title": "Hetzner",
+              "group": "Provayderlar"
+            },
+            {
+              "id": "31.15",
+              "title": "Cloudflare",
+              "group": "Provayderlar"
+            },
+            {
+              "id": "31.16",
+              "title": "IaaS, PaaS, SaaS",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.17",
+              "title": "Region va availability zone",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.18",
+              "title": "VPC",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.19",
+              "title": "IAM",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.20",
+              "title": "Compute: VM va serverless funksiyalar",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.21",
+              "title": "Boshqariladigan bazalar",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.22",
+              "title": "Obyekt xotirasi",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.23",
+              "title": "Edge computing",
+              "group": "Cloud tushunchalari"
+            },
+            {
+              "id": "31.24",
+              "title": "Xarajatlarni boshqarish (FinOps)",
+              "group": "Cloud tushunchalari"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 9,
+      "title": "Amaliy integratsiyalar va kasbiy ko'nikmalar",
+      "sections": [
+        {
+          "id": 32,
+          "title": "Integratsiyalar",
+          "topics": [
+            {
+              "id": "32.1",
+              "title": "To'lov tizimlari",
+              "group": null
+            },
+            {
+              "id": "32.2",
+              "title": "Email yuborish: SMTP, SPF, DKIM, DMARC",
+              "group": null
+            },
+            {
+              "id": "32.3",
+              "title": "SMS va OTP",
+              "group": null
+            },
+            {
+              "id": "32.4",
+              "title": "Push bildirishnomalar",
+              "group": null
+            },
+            {
+              "id": "32.5",
+              "title": "Telegram bot API",
+              "group": null
+            },
+            {
+              "id": "32.6",
+              "title": "Xarita va geolokatsiya",
+              "group": null
+            },
+            {
+              "id": "32.7",
+              "title": "Rasm va video qayta ishlash",
+              "group": null
+            },
+            {
+              "id": "32.8",
+              "title": "PDF va Excel generatsiyasi",
+              "group": null
+            },
+            {
+              "id": "32.9",
+              "title": "Web scraping",
+              "group": null
+            },
+            {
+              "id": "32.10",
+              "title": "Internatsionalizatsiya (i18n)",
+              "group": null
+            },
+            {
+              "id": "32.11",
+              "title": "Uchinchi tomon API'lari bilan ishlash",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "title": "AI integratsiyasi",
+          "topics": [
+            {
+              "id": "33.1",
+              "title": "LLM API bilan ishlash",
+              "group": null
+            },
+            {
+              "id": "33.2",
+              "title": "Prompt engineering",
+              "group": null
+            },
+            {
+              "id": "33.3",
+              "title": "Streaming javoblar",
+              "group": null
+            },
+            {
+              "id": "33.4",
+              "title": "Tool / function calling",
+              "group": null
+            },
+            {
+              "id": "33.5",
+              "title": "Structured output",
+              "group": null
+            },
+            {
+              "id": "33.6",
+              "title": "Embedding",
+              "group": null
+            },
+            {
+              "id": "33.7",
+              "title": "RAG",
+              "group": null
+            },
+            {
+              "id": "33.8",
+              "title": "AI agentlar",
+              "group": null
+            },
+            {
+              "id": "33.9",
+              "title": "Model Context Protocol (MCP)",
+              "group": null
+            },
+            {
+              "id": "33.10",
+              "title": "Prompt injection himoyasi",
+              "group": null
+            },
+            {
+              "id": "33.11",
+              "title": "Token xarajati va limitlar",
+              "group": null
+            },
+            {
+              "id": "33.12",
+              "title": "LLM javoblarini baholash (evals)",
+              "group": null
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "title": "Kasbiy ko'nikmalar",
+          "topics": [
+            {
+              "id": "34.1",
+              "title": "Texnik hujjat yozish",
+              "group": null
+            },
+            {
+              "id": "34.2",
+              "title": "README va changelog",
+              "group": null
+            },
+            {
+              "id": "34.3",
+              "title": "Talablarni tahlil qilish",
+              "group": null
+            },
+            {
+              "id": "34.4",
+              "title": "Vazifani baholash (estimation)",
+              "group": null
+            },
+            {
+              "id": "34.5",
+              "title": "Agile, Scrum, Kanban",
+              "group": null
+            },
+            {
+              "id": "34.6",
+              "title": "Debugging metodikasi",
+              "group": null
+            },
+            {
+              "id": "34.7",
+              "title": "Legacy kod bilan ishlash",
+              "group": null
+            },
+            {
+              "id": "34.8",
+              "title": "Open source'ga hissa qo'shish",
+              "group": null
+            },
+            {
+              "id": "34.9",
+              "title": "Litsenziyalar: MIT, Apache 2.0, GPL",
+              "group": null
+            },
+            {
+              "id": "34.10",
+              "title": "AI yordamchilari bilan kod yozish va tekshirish",
+              "group": null
+            },
+            {
+              "id": "34.11",
+              "title": "Portfolio loyihalar",
+              "group": null
+            },
+            {
+              "id": "34.12",
+              "title": "Texnik suhbatga tayyorgarlik",
+              "group": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
