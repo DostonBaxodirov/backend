@@ -8,6 +8,7 @@ import type { TopicModule } from "./types";
 export const registry: Record<string, () => Promise<TopicModule>> = {
   "1-1": () => import("./topics/1-1"),
   "1-2": () => import("./topics/1-2"),
+  "1-3": () => import("./topics/1-3"),
 };
 
 export const isWritten = (slug: string) => slug in registry;

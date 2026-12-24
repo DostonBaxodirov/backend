@@ -42,7 +42,7 @@ export function BarChart({ title, source, unit = "", data }: { title: string; so
 
 const W = 640;
 const H = 260;
-const M = { l: 60, r: 24, t: 14, b: 32 };
+const M = { l: 72, r: 24, t: 14, b: 32 };
 // SVG telefonda ~2 barobar kichrayadi, shuning uchun u yerda yozuv kattaroq.
 const TICK = "text-[21px] sm:text-[12px]";
 const axis = (n: number) => (n >= 10_000 ? n.toLocaleString("en-US", { notation: "compact" }) : fmt(n));
@@ -53,8 +53,9 @@ export function LineChart({ title, source, unit = "", x, xLabel, series }: { tit
   const [hover, setHover] = useState<number | null>(null);
   const raw = Math.max(...series.flatMap((s) => s.values)) || 1;
   const mag = 10 ** Math.floor(Math.log10(raw / 4));
-  const tick = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k * 4 >= raw)!;
-  const max = tick * 4;
+  const tick = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k * 5 >= raw)!;
+  const rows = Math.ceil(raw / tick);
+  const max = tick * rows;
   // Sonli X o'qi haqiqiy masofada chiziladi, aks holda chiziq shakli yolg'on bo'ladi. Matnli X — teng oraliqda.
   const nums = x.every((v) => typeof v === "number") ? (x as number[]) : x.map((_, i) => i);
   const x0 = nums[0];
@@ -77,7 +78,7 @@ export function LineChart({ title, source, unit = "", x, xLabel, series }: { tit
       )}
       <div className="relative">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full touch-pan-y" role="img" aria-label={title} onPointerMove={move} onPointerLeave={() => setHover(null)}>
-          {[0, 1, 2, 3, 4].map((k) => (
+          {Array.from({ length: rows + 1 }, (_, k) => (
             <g key={k}>
               <line x1={M.l} x2={W - M.r} y1={py(k * tick)} y2={py(k * tick)} stroke="rgb(255 255 255 / 0.08)" />
               <text x={M.l - 8} y={py(k * tick) + 4} textAnchor="end" className={TICK} fill="#a1a1aa">{axis(k * tick)}</text>

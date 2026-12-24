@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **2 / 798** |
-| Oxirgi tayyor mavzu | 1.2 — Frontend va backend farqi |
-| **Keyingi mavzu** | **1.3 — Client-server modeli** (`src/content/topics/1-3.tsx`) |
+| Tayyor mavzular | **3 / 798** |
+| Oxirgi tayyor mavzu | 1.3 — Client-server modeli |
+| **Keyingi mavzu** | **1.4 — So'rov-javob sikli** (`src/content/topics/1-4.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 1-bo'lim "Backend asoslari" |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 2 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 3 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,12 +128,13 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 1.3 Client-server modeli.
+- Chala qolgan ish yo'q. Keyingisi: 1.4 So'rov-javob sikli.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
-  HTML (`GET /products/{id}`) va JSON (`GET /api/products/{id}`) ko'rinishida. Davom ettirish mumkin.
+  HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`).
 - Tushuntirib bo'lingan, takrorlamang: "client'ga ishonmang", backend ichidagi qatlamlar (1.1); SSR/CSR, API contract,
-  expand and contract, BFF (1.2). 1.3 da urg'u: client va server rol ekani (server ham boshqasiga client bo'ladi),
-  port/manzil, bir serverga ko'p client, thin/thick client, P2P bilan taqqoslash. So'rovning ichki bosqichlari — 1.4 da.
+  BFF (1.2); client/server rollari, host/port, ulanish xatolari, timeout, P2P (1.3).
+- 1.4 da urg'u: bitta HTTP so'rovning to'liq hayoti va vaqti: DNS → TCP → TLS → so'rov → server → javob; so'rov va
+  javobning xom ko'rinishi, `curl -v` / `curl -w` bilan bosqichlar vaqti, keep-alive. HTTP tafsilotlari 7-bo'limda.
 - `LineChart` da sonli `x` haqiqiy masofada, matnli `x` teng oraliqda chiziladi.
 - Sahifani telefon kengligida ham tekshiring (390px): yon tomonga toshish bo'lmasin.
 
@@ -144,3 +145,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 1 | 2026-12-24 | Loyiha asosi: Next.js, 798 mavzu sahifasi, dars komponentlari, davom ettirish mexanizmi, `npm run status`, shu fayl | Kontent hali yo'q |
 | 2 | 2026-12-24 | **1.1 Backend nima va vazifalari** — 15 bo'lim; viz: `1-1-trust-boundary` (soxta narx simulyatori), buyurtma yo'li sxemasi | Go 1.26 va Node 24 kodlari ishga tushirib tekshirildi; 20 ta parallel so'rovda oxirgi tovar bir marta sotildi. Grafik yo'q (o'lchanadigan raqam yo'q). Umumiy tuzatish: telefonda `FlowDiagram` joriy qadamga suriladi, `DoDont` toshmaydi |
 | 3 | 2026-12-24 | **1.2 Frontend va backend farqi** — 15 bo'lim; viz: `1-2-who-does-it` (saralash o'yini), SSR/CSR sequence, BFF sxemasi | SSR/CSR vaqti Chrome 155 da o'lchandi (9 ta ochilish medianasi: kechikishning 1× va 3× i). Go kodlari va JS natijalari ishga tushirib tekshirildi; `app.js` o'lchovda ishlatilgan kodning o'zi. Umumiy tuzatish: `LineChart` X o'qi masshtabi, telefonda yirikroq yozuv |
+| 4 | 2026-12-24 | **1.3 Client-server modeli** — 15 bo'lim; viz: `1-3-address-finder` (host/port va ulanish xatolari simulyatori), rol almashishi sxemasi | Barcha server/client kodlari va mashq yechimi ishga tushirildi (`-race` bilan 10 parallel client). Navbat/goroutine vaqti o'lchandi. Xato matnlari haqiqiy. Topilma: Node `readline` input xatosini qayta chiqaradi, `error` ni readline'da ushlash kerak. "Sekin ombor" senariysi — namunaviy, real hodisa emas |
