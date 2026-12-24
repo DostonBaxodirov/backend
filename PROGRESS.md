@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **5 / 798** |
-| Oxirgi tayyor mavzu | 1.5 — Backend dasturchi rollari |
-| **Keyingi mavzu** | **1.6 — Stateless va stateful servislar** (`src/content/topics/1-6.tsx`) |
+| Tayyor mavzular | **6 / 798** |
+| Oxirgi tayyor mavzu | 1.6 — Stateless va stateful servislar |
+| **Keyingi mavzu** | **1.7 — Sinxron va asinxron ishlov berish** (`src/content/topics/1-7.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 1-bo'lim "Backend asoslari" |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 5 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 6 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,16 +128,18 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 1.6 Stateless va stateful servislar.
+- Chala qolgan ish yo'q. Keyingisi: 1.7 Sinxron va asinxron ishlov berish.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
-  1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm).
+  1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
+  1.6 da savat (`POST /cart/{id}`, `GET /cart`, cookie `sid`) xotirada va Redis'da.
 - Tushuntirib bo'lingan, takrorlamang: "client'ga ishonmang", backend ichidagi qatlamlar (1.1); SSR/CSR, API contract,
   BFF (1.2); client/server rollari, host/port, ulanish xatolari, timeout, P2P (1.3);
   DNS/TCP/TLS bosqichlari, RTT, TTFB, keep-alive, `curl -w`, middleware, request ID (1.4);
-  yo'nalishlar, darajalar, egalik/on-call, feature o'chirgich (1.5).
-- 1.6 da urg'u: holat (state) qayerda turadi, ikki nusxa server va yo'qolgan savat/sessiya, sticky session, holatni
-  Redis/bazaga chiqarish, signed token, deploy paytida nima yo'qoladi. 1.3 dagi "yagona nosozlik nuqtasi"dan davom etadi.
+  yo'nalishlar, darajalar, egalik/on-call, feature o'chirgich (1.5); holat joylari, sticky session,
+  imzolangan token, atomik `INCR`, graceful shutdown g'oyasi (1.6).
+- 1.7 da urg'u: kutish kimni bloklaydi, sinxron va asinxron chaqiruv, parallel va concurrent farqi, fon ishi va 202 +
+  holat manzili, navbat g'oyasi, qayta urinish. 1.3 (goroutine/navbat grafigi) va 1.4 (uzoq ish) shu darsga havola qilgan.
 - Maxsus viz ichida `ul/li` ishlatmang: `.lesson-body ul/li` uslubi nuqta va chekinish qo'shadi. `div role="list"` yozing.
 - Tarmoq kechikishini taqlid qilish (root kerak emas): `unshare -Urn`, ichida `ip link set lo up` va `tc qdisc add dev lo root netem delay 25ms`.
 - `LineChart` da sonli `x` haqiqiy masofada, matnli `x` teng oraliqda chiziladi.
@@ -153,3 +155,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 4 | 2026-12-24 | **1.3 Client-server modeli** — 15 bo'lim; viz: `1-3-address-finder` (host/port va ulanish xatolari simulyatori), rol almashishi sxemasi | Barcha server/client kodlari va mashq yechimi ishga tushirildi (`-race` bilan 10 parallel client). Navbat/goroutine vaqti o'lchandi. Xato matnlari haqiqiy. Topilma: Node `readline` input xatosini qayta chiqaradi, `error` ni readline'da ushlash kerak. "Sekin ombor" senariysi — namunaviy, real hodisa emas |
 | 5 | 2026-12-24 | **1.4 So'rov-javob sikli** — 16 bo'lim; viz: `1-4-request-timeline` (vaqt bosqichlari simulyatori), TCP/TLS sequence, server ichi sxemasi | Go kodlari, `curl -w`, qo'lda yozilgan HTTP va mashq yechimi ishga tushirildi. Yangi/tayyor ulanish vaqti netem bilan RTT 0–200 ms da o'lchandi. Topilma: Go 1.26 da body o'qilmay yopilsa, ulanish qayta ishlatilmaydi (0/20). Brauzer JS namunasi headless Chrome'da tekshirildi. To'lov senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 6 | 2026-12-24 | **1.5 Backend dasturchi rollari** — 16 bo'lim; viz: `1-5-role-lens` (promokodga rollar ko'zi bilan qarash), jamoa sxemasi, vazifa yo'li | Uch bosqichli promokod kodi va testlari Go 1.26 da ishga tushirildi. `CODEOWNERS` GitHub'da sinalmagan. Grafik yo'q (ishonchli raqam yo'q). Rol taqsimoti va "egasiz servis" senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 7 | 2026-12-24 | **1.6 Stateless va stateful servislar** — 16 bo'lim; viz: `1-6-two-servers` (xotira/sticky/Redis simulyatori), stateless so'rov yo'li sxemasi | Ikki nusxa + balancer + Redis 7 (vaqtinchalik konteyner) bilan ishga tushirildi: savat bo'linishi, restart, Redis o'chganda 503. GET+SET poygasi (100 dan 2–12) va INCR (100) o'lchandi. Hash ko'chishi 100 000 ta sid bilan hisoblandi. `storage.Put` namunasi — sxematik, ishga tushirilmagan. Aksiya senariysi namunaviy. Desktop va 390px da ko'rildi |
