@@ -25,13 +25,13 @@ export function BarChart({ title, source, unit = "", data }: { title: string; so
     <Frame title={title} source={source}>
       <ul className="space-y-3">
         {data.map((d) => (
-          <li key={d.label} title={d.hint} className="grid grid-cols-[minmax(6rem,11rem)_1fr] items-center gap-3 text-sm">
+          <li key={d.label} title={d.hint} className="grid grid-cols-[7rem_1fr] items-center gap-3 sm:grid-cols-[minmax(6rem,11rem)_1fr] text-sm">
             <span className="text-right text-zinc-300">{d.label}</span>
             <span className="flex items-center gap-2">
               <span className="flex-1">
                 <motion.span className="block h-4 min-w-0.5 rounded-r" style={{ background: SERIES[0] }} initial={{ width: 0 }} whileInView={{ width: `${(d.value / max) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.7, ease: "easeOut" }} />
               </span>
-              <span className="w-24 shrink-0 tabular-nums text-zinc-200">{fmt(d.value)} {unit}</span>
+              <span className="w-16 shrink-0 tabular-nums sm:w-24 text-zinc-200">{fmt(d.value)} {unit}</span>
             </span>
           </li>
         ))}
