@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **17 / 798** |
-| Oxirgi tayyor mavzu | 1.17 — Rust |
-| **Keyingi mavzu** | **1.18 — Elixir** (`src/content/topics/1-18.tsx`) |
+| Tayyor mavzular | **18 / 798** |
+| Oxirgi tayyor mavzu | 1.18 — Elixir |
+| **Keyingi mavzu** | **1.19 — Til tanlash mezonlari** (`src/content/topics/1-19.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 1-bo'lim "Backend asoslari" → Dasturlash tillari |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 17 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 18 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 1.18 Elixir.
+- Chala qolgan ish yo'q. Keyingisi: 1.19 Til tanlash mezonlari.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -140,9 +140,9 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   imzolangan token, atomik `INCR`, graceful shutdown g'oyasi (1.6);
   202 + holat manzili, worker, backpressure, outbox, idempotent topshiriq, concurrent/parallel (1.7);
   p95/p99, SLI/SLO/SLA, xato byudjeti, RPO/RTO, yuklamani hisoblash, ADR (1.8).
-- 1.18 — oxirgi til darsi (yonma-yon Go loyihasi bor, u yerdagi darsni takrorlamang). Har biriga bir xil reja: til qayerda kuchli
+- 1.9–1.18 til darslari tugadi (yonma-yon Go loyihasi bor, u yerdagi darsni takrorlamang). Hammasi bir xil rejada yozilgan: til qayerda kuchli
   va qayerda emas, o'sha tilda kichik HTTP servis (`GET /api/products/{id}`), concurrency modeli, xatolar bilan ishlash,
-  ekotizim, qachon tanlash. Shunda 1.19 "Til tanlash mezonlari" ularni bitta o'lchovda solishtira oladi.
+  ekotizim, qachon tanlash. 1.19 "Til tanlash mezonlari" ularni bitta o'lchovda solishtirsin.
   Tayanch raqamlar (1.9, Go 1.26, i5-12400): fayl 6 MB, servis xotirasi 8,6 MB, 24 ta SHA-256 ishi 1/6/12 oqimda 672/120/78 ms.
   1.10, JDK 25 + Spring Boot 4.2: jar 20 MB, xotira 205 MB, start 0,93 s (AOT cache bilan 0,40 s), o'sha SHA-256 ishi 572/96/74 ms;
   100 ms lik 10 000 ish: 200 oqimli pool 5,0 s, virtual thread 0,18 s.
@@ -155,6 +155,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   1.16, Ruby 4.0 + Rails 8.1 (Puma, 3 oqim): start 1,1 s, xotira 98 MB, yuklamadan keyin 128 MB; so'rov 0,43 ms (YJIT'siz 0,65); 5 mln qator yig'indisi 138 ms, YJIT bilan 104 ms.
   1.17, Rust 1.94 + axum: 4,3 MB (yuklamadan keyin 5,1), start ~0,01 s, fayl 2 MB; SHA-256 519/108/79 ms; 5 mln qator yig'indisi 3,3 ms; 100 000 kutayotgan vazifa 40 MB;
   yig'ish: check 0,12 s, debug 0,27/7,2 s, release 1,1/8,8 s (o'zgarishdan keyin/noldan).
+  1.18, Elixir 1.20 + Phoenix (Bandit): 164 MB, start 0,6 s, so'rov 0,10 ms, release 28 MB; SHA-256 552/98/82 ms; 5 mln qator yig'indisi (ro'yxat) 22 ms; 100 000 process 267 MB.
 - 1.10 da tushuntirilgan: JVM, bytecode, JIT va warm-up, heap/`MaxRAMPercentage`, GC tanlovi, AOT cache, virtual thread, DI, sealed/record,
   `==` va `equals`. 1.11 da: null-safety, suspend/continuation, structured concurrency, dispatcher va bloklash, bekor qilishni yutish, platform type.
   1.12 da: Task/await va thread pool starvation, `CancellationToken`, LINQ va deferred execution, EF Core'da `ToList()` chegarasi, `decimal`, Native AOT.
@@ -163,7 +164,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   1.15 da: shared-nothing, FPM worker'lari, OPcache, worker rejimi va `static` holat, SQL injection, `==`, strict_types, holat mashinasi (enum).
   1.16 da: blok, metaprogramming, Rails kelishuvlari, ActiveRecord va N+1 (`includes`, `strict_loading`), GVL va Puma worker/oqim, YJIT, Sidekiq, ulanishlar hisobi.
   1.17 da: egalik, qarz, `Option`/`Result`/`?`, `match`, trait va `Arc<dyn>`, Tokio va bloklash, typestate, `unsafe`, son aylanishi (release), yig'ish vaqti, Go bilan tanlov.
-  1.18 Elixir'da farqqa urg'u bering: BEAM process'lari va mailbox, supervisor va "let it crash", o'zgarmas ma'lumot, pattern matching va `|>`, GenServer, Phoenix (Channels, LiveView), preemptive scheduler, hisobda sekinligi.
+  1.18 da: BEAM process'i, mailbox, GenServer (tor joy, timeout), supervisor strategiyalari va chegarasi, let it crash, pattern matching, preemptive rejalash, atom chegarasi, ETS.
   1.19 — taqqoslash: 1.9–1.18 dagi tayanch raqamlarni bitta jadval/grafikka yig'ing, framework'lar teng emasligini ayting.
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
@@ -198,3 +199,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 16 | 2026-12-28 | **1.15 PHP** — 15 bo'lim; viz: `1-15-clean-room` (FPM va worker rejimida `static` holat), so'rov yo'li sxemasi | PHP 8.5.14, Laravel 13.49, Nginx, FrankenPHP (rasmiy Docker image'lar, konteynerlar o'chirildi, image'lar qoldi): servis, 3 ta test, FPM pool, OPcache, Octane, signallar, `static` sizishi, alohida misol va mashqlar ishga tushirildi. "Best practices" juft parchalari, navbat (`queue:work`), PHPStan va N+1 sinalmagan. SMS senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 17 | 2026-12-28 | **1.16 Ruby** — 15 bo'lim; viz: `1-16-n-plus-one` (so'rovlar soni va yo'ldagi vaqt hisobi), Rails'da so'rov yo'li sxemasi | Ruby 4.0.10, Rails 8.1.4, Puma 8.2, Sidekiq 8.1, SQLite (rasmiy Docker image, konteynerlar o'chirildi, `ruby:4.0-slim` qoldi): servis, 3 ta test, so'rovlar sonini sanash, oqim/worker yuklamasi, YJIT, SIGTERM (3 marta), Sidekiq, validatsiyani aylanib o'tish, alohida misol va mashqlar ishga tushirildi. "Best practices" juft parchalari, Sidekiq'da muddatdan oshgan ishning qaytishi, PostgreSQL, Sorbet va Action Cable sinalmagan. Admin sahifa senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 18 | 2026-12-28 | **1.17 Rust** — 15 bo'lim; viz: `1-17-borrow` (qarz qoidalari sinovi), qiymat umri sxemasi | Rust 1.94.0 (kompyuterdagi, yangilanmadi), axum 0.8, Tokio 1.55: servis, 3 ta test, SIGTERM (3 marta, sozlamasiz 2 marta), xotira, yig'ish vaqti, hamma misol va mashqlar ishga tushirildi; kompilyator xatolari haqiqiy (qisqartirilgan). Viz hukmlari 16 holatda `rustc` bilan mos. "Best practices" juft parchalari, `spawn_blocking`, `thiserror`/`anyhow`, `cargo audit`, `overflow-checks` va haqiqiy baza sinalmagan. Tavsiya servisi senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 19 | 2026-12-28 | **1.18 Elixir** — 15 bo'lim; viz: `1-18-supervisor` (process yiqitish, strategiyalar, qayta ishga tushirish chegarasi), Phoenix'da xatoli so'rov sxemasi | Elixir 1.20, Phoenix, Bandit (rasmiy Docker image, konteyner o'chirildi, `elixir:1.20-alpine` qoldi): servis, 3 ta test, release, SIGTERM (3 marta), GenServer navbati, adolatli rejalash, 100 000 process, hamma misol va mashqlar ishga tushirildi. Viz strategiyalari 9 holatda va chegara 4-yiqilishda haqiqiy supervisor bilan mos. "Best practices" juft parchalari, Channels/PubSub, LiveView, ETS, klaster va atomlar to'lishi sinalmagan. Kuryer senariysi namunaviy. Desktop va 390px da ko'rildi |
