@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **8 / 798** |
-| Oxirgi tayyor mavzu | 1.8 — Funksional va nofunksional talablar |
-| **Keyingi mavzu** | **1.9 — Go** (`src/content/topics/1-9.tsx`) |
+| Tayyor mavzular | **9 / 798** |
+| Oxirgi tayyor mavzu | 1.9 — Go |
+| **Keyingi mavzu** | **1.10 — Java** (`src/content/topics/1-10.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 1-bo'lim "Backend asoslari" → Dasturlash tillari |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 8 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 9 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 1.9 Go.
+- Chala qolgan ish yo'q. Keyingisi: 1.10 Java.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -140,9 +140,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   imzolangan token, atomik `INCR`, graceful shutdown g'oyasi (1.6);
   202 + holat manzili, worker, backpressure, outbox, idempotent topshiriq, concurrent/parallel (1.7);
   p95/p99, SLI/SLO/SLA, xato byudjeti, RPO/RTO, yuklamani hisoblash, ADR (1.8).
-- 1.9–1.18 — til darslari (yonma-yon Go loyihasi bor, u yerdagi darsni takrorlamang). Har biriga bir xil reja: til qayerda kuchli
+- 1.10–1.18 — til darslari (yonma-yon Go loyihasi bor, u yerdagi darsni takrorlamang). Har biriga bir xil reja: til qayerda kuchli
   va qayerda emas, o'sha tilda kichik HTTP servis (`GET /api/products/{id}`), concurrency modeli, xatolar bilan ishlash,
   ekotizim, qachon tanlash. Shunda 1.19 "Til tanlash mezonlari" ularni bitta o'lchovda solishtira oladi.
+  Tayanch raqamlar (1.9, Go 1.26, i5-12400): fayl 6 MB, servis xotirasi 8,6 MB, 24 ta SHA-256 ishi 1/6/12 oqimda 672/120/78 ms.
 - Maxsus viz ichida `ul/li` ishlatmang: `.lesson-body ul/li` uslubi nuqta va chekinish qo'shadi. `div role="list"` yozing.
 - Tarmoq kechikishini taqlid qilish (root kerak emas): `unshare -Urn`, ichida `ip link set lo up` va `tc qdisc add dev lo root netem delay 25ms`.
 - `LineChart` da sonli `x` haqiqiy masofada, matnli `x` teng oraliqda chiziladi.
@@ -161,3 +162,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 7 | 2026-12-24 | **1.6 Stateless va stateful servislar** — 16 bo'lim; viz: `1-6-two-servers` (xotira/sticky/Redis simulyatori), stateless so'rov yo'li sxemasi | Ikki nusxa + balancer + Redis 7 (vaqtinchalik konteyner) bilan ishga tushirildi: savat bo'linishi, restart, Redis o'chganda 503. GET+SET poygasi (100 dan 2–12) va INCR (100) o'lchandi. Hash ko'chishi 100 000 ta sid bilan hisoblandi. `storage.Put` namunasi — sxematik, ishga tushirilmagan. Aksiya senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 8 | 2026-12-24 | **1.7 Sinxron va asinxron ishlov berish** — 16 bo'lim; viz: `1-7-who-waits` (ketma-ket/birga/navbat simulyatori), navbat sxemasi, 202 sequence | Go va Node kodlari ishga tushirildi: 202/503, restart'da ish yo'qolishi, bekor bo'lgan context, goroutine panic'i serverni to'xtatishi, event loop bloklanishi. Navbat grafigi o'lchandi (3 marta, mediana). Outbox va backoff namunalari sxematik, ishga tushirilmagan. Buyurtma senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 9 | 2026-12-24 | **1.8 Funksional va nofunksional talablar** — 16 bo'lim; viz: `1-8-error-budget` (mavjudlik va byudjet kalkulyatori), talab arxitekturani o'zgartirishi sxemasi | SLO tekshiruvchi Go dasturi ikki holatda ishga tushirildi (exit 1 va 0): o'rtacha 53 ms, p99 822 ms. Yuklama grafigi — server emas, Go modeli (3 marta, mediana). Alert va YAML talab namunalari — faqat ko'rinish. Aksiya senariysi va mashq raqamlari namunaviy. Desktop va 390px da ko'rildi |
+| 10 | 2026-12-24 | **1.9 Go** — 16 bo'lim; viz: `1-9-goroutines` (scheduler modeli: ish turi va yadrolar), bitta fayl yo'li sxemasi | Barcha asosiy Go kodlari, testlar (-race) va mashq yechimlari ishga tushirildi. Goroutine xotirasi va yadrolar bo'yicha tezlik o'lchandi. "Best practices" parchalari alohida ishga tushirilmagan. Bildirishnoma senariysi namunaviy. Desktop va 390px da ko'rildi |
