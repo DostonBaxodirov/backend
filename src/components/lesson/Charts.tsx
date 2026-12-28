@@ -42,7 +42,7 @@ export function BarChart({ title, source, unit = "", data }: { title: string; so
 
 const W = 640;
 const H = 260;
-const M = { l: 72, r: 24, t: 14, b: 32 };
+const M = { l: 72, r: 42, t: 14, b: 32 };
 // SVG telefonda ~2 barobar kichrayadi, shuning uchun u yerda yozuv kattaroq.
 const TICK = "text-[21px] sm:text-[12px]";
 const axis = (n: number) => (n >= 10_000 ? n.toLocaleString("en-US", { notation: "compact" }) : fmt(n));
