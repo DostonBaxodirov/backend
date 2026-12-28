@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **18 / 798** |
-| Oxirgi tayyor mavzu | 1.18 — Elixir |
-| **Keyingi mavzu** | **1.19 — Til tanlash mezonlari** (`src/content/topics/1-19.tsx`) |
-| Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 1-bo'lim "Backend asoslari" → Dasturlash tillari |
+| Tayyor mavzular | **19 / 798** |
+| Oxirgi tayyor mavzu | 1.19 — Til tanlash mezonlari |
+| **Keyingi mavzu** | **2.1 — Protsedurali** (`src/content/topics/2-1.tsx`) |
+| Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" → Paradigmalar |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 18 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 19 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 1.19 Til tanlash mezonlari.
+- Chala qolgan ish yo'q. Keyingisi: 2.1 Protsedurali (Paradigmalar).
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -165,7 +165,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   1.16 da: blok, metaprogramming, Rails kelishuvlari, ActiveRecord va N+1 (`includes`, `strict_loading`), GVL va Puma worker/oqim, YJIT, Sidekiq, ulanishlar hisobi.
   1.17 da: egalik, qarz, `Option`/`Result`/`?`, `match`, trait va `Arc<dyn>`, Tokio va bloklash, typestate, `unsafe`, son aylanishi (release), yig'ish vaqti, Go bilan tanlov.
   1.18 da: BEAM process'i, mailbox, GenServer (tor joy, timeout), supervisor strategiyalari va chegarasi, let it crash, pattern matching, preemptive rejalash, atom chegarasi, ETS.
-  1.19 — taqqoslash: 1.9–1.18 dagi tayanch raqamlarni bitta jadval/grafikka yig'ing, framework'lar teng emasligini ayting.
+  1.19 da: to'siq/vaznli jadval/PoC/ADR usuli, qayta ko'rish sharti, ikkinchi til narxi, strangler fig; o'lchov: 100 mahsulotli JSON 1 yadroda Go 33 094, Node 28 772, Python 3 887 so'rov/s;
+  20 ms kutish bilan 20,4/20,5/20,9 ms; indeks (PostgreSQL 17, 1 mln qator) 25 → 0,08 ms. 5 mln qator yig'indisi: Java 3,6, C# 3,5 ms.
+- 2-bo'lim "Dasturlash asoslari" 2.1 dan paradigmalar bilan boshlanadi (2.1 protsedurali, keyin OOP, funksional va h.k.). Bir xil do'kon masalasini (savat jami, promokod, chek) har paradigmada
+  qayta yozib, farqni ko'rsating. Til yangiliklarini takrorlamang, asosiy til yana Go, yonida `CodeTabs` bilan TypeScript/Python.
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
 - Yangi til vositalarini tizimga o'rnatmay, scratchpad'ga yuklab yoki rasmiy Docker image'dan (vaqtinchalik `lsn-*` konteyner) ishlatish mumkin. GitHub'dan yuklash sekin (~120 KB/s): fayl `curl -r` bilan
@@ -200,3 +203,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 17 | 2026-12-28 | **1.16 Ruby** — 15 bo'lim; viz: `1-16-n-plus-one` (so'rovlar soni va yo'ldagi vaqt hisobi), Rails'da so'rov yo'li sxemasi | Ruby 4.0.10, Rails 8.1.4, Puma 8.2, Sidekiq 8.1, SQLite (rasmiy Docker image, konteynerlar o'chirildi, `ruby:4.0-slim` qoldi): servis, 3 ta test, so'rovlar sonini sanash, oqim/worker yuklamasi, YJIT, SIGTERM (3 marta), Sidekiq, validatsiyani aylanib o'tish, alohida misol va mashqlar ishga tushirildi. "Best practices" juft parchalari, Sidekiq'da muddatdan oshgan ishning qaytishi, PostgreSQL, Sorbet va Action Cable sinalmagan. Admin sahifa senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 18 | 2026-12-28 | **1.17 Rust** — 15 bo'lim; viz: `1-17-borrow` (qarz qoidalari sinovi), qiymat umri sxemasi | Rust 1.94.0 (kompyuterdagi, yangilanmadi), axum 0.8, Tokio 1.55: servis, 3 ta test, SIGTERM (3 marta, sozlamasiz 2 marta), xotira, yig'ish vaqti, hamma misol va mashqlar ishga tushirildi; kompilyator xatolari haqiqiy (qisqartirilgan). Viz hukmlari 16 holatda `rustc` bilan mos. "Best practices" juft parchalari, `spawn_blocking`, `thiserror`/`anyhow`, `cargo audit`, `overflow-checks` va haqiqiy baza sinalmagan. Tavsiya servisi senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 19 | 2026-12-28 | **1.18 Elixir** — 15 bo'lim; viz: `1-18-supervisor` (process yiqitish, strategiyalar, qayta ishga tushirish chegarasi), Phoenix'da xatoli so'rov sxemasi | Elixir 1.20, Phoenix, Bandit (rasmiy Docker image, konteyner o'chirildi, `elixir:1.20-alpine` qoldi): servis, 3 ta test, release, SIGTERM (3 marta), GenServer navbati, adolatli rejalash, 100 000 process, hamma misol va mashqlar ishga tushirildi. Viz strategiyalari 9 holatda va chegara 4-yiqilishda haqiqiy supervisor bilan mos. "Best practices" juft parchalari, Channels/PubSub, LiveView, ETS, klaster va atomlar to'lishi sinalmagan. Kuryer senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 20 | 2026-12-28 | **1.19 Til tanlash mezonlari** — 15 bo'lim; viz: `1-19-language-picker` (loyiha, jamoa va vazn bo'yicha reyting), qaror yo'li sxemasi. 1-bo'lim tugadi | Yangi o'lchovlar: JSON API Go/Node/Python (bitta yadro, 3 marta, mediana), PostgreSQL 17 da indeks (vaqtinchalik konteyner), Java va C# yig'indisi, Go starti. Qaror jadvali va qaytish hisobi Go dasturlari ishga tushirildi. Jadvaldagi qolgan raqamlar 1.9–1.18 darslardan. Viz ballari — muallif bahosi. Yetkazish senariysi, ADR va mashq raqamlari namunaviy. Desktop va 390px da ko'rildi |
