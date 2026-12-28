@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **13 / 798** |
-| Oxirgi tayyor mavzu | 1.13 — Python |
-| **Keyingi mavzu** | **1.14 — JavaScript / TypeScript (Node.js)** (`src/content/topics/1-14.tsx`) |
+| Tayyor mavzular | **14 / 798** |
+| Oxirgi tayyor mavzu | 1.14 — JavaScript / TypeScript (Node.js) |
+| **Keyingi mavzu** | **1.15 — PHP** (`src/content/topics/1-15.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 1-bo'lim "Backend asoslari" → Dasturlash tillari |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 13 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 14 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 1.14 JavaScript / TypeScript (Node.js).
+- Chala qolgan ish yo'q. Keyingisi: 1.15 PHP.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -140,7 +140,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   imzolangan token, atomik `INCR`, graceful shutdown g'oyasi (1.6);
   202 + holat manzili, worker, backpressure, outbox, idempotent topshiriq, concurrent/parallel (1.7);
   p95/p99, SLI/SLO/SLA, xato byudjeti, RPO/RTO, yuklamani hisoblash, ADR (1.8).
-- 1.14–1.18 — til darslari (yonma-yon Go loyihasi bor, u yerdagi darsni takrorlamang). Har biriga bir xil reja: til qayerda kuchli
+- 1.15–1.18 — til darslari (yonma-yon Go loyihasi bor, u yerdagi darsni takrorlamang). Har biriga bir xil reja: til qayerda kuchli
   va qayerda emas, o'sha tilda kichik HTTP servis (`GET /api/products/{id}`), concurrency modeli, xatolar bilan ishlash,
   ekotizim, qachon tanlash. Shunda 1.19 "Til tanlash mezonlari" ularni bitta o'lchovda solishtira oladi.
   Tayanch raqamlar (1.9, Go 1.26, i5-12400): fayl 6 MB, servis xotirasi 8,6 MB, 24 ta SHA-256 ishi 1/6/12 oqimda 672/120/78 ms.
@@ -149,12 +149,13 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   1.11, Kotlin 2.5 + Ktor 3.6 (CIO): jar 17 MB, xotira 138 MB, start 0,24 s; kutib turgan 100 000 coroutine 92 MB, 10 000 ta 100 ms lik ish 0,13 s.
   1.12, .NET 10: JIT 72 MB, port 0,12 s; Native AOT 25 MB, 0,03 s, fayl 10 MB; SHA-256 521/109/82 ms; 100 000 kutayotgan Task 28 MB.
   1.13, Python 3.14 + FastAPI: bitta worker 58 MB, port 0,67 s; SHA-256 (oqimlar) 521/109/76 ms; 5 mln qator yig'indisi: sikl 164, NumPy 9,6, Go 3,5 ms.
+  1.14, Node 24 + Fastify: 90 MB, port 0,13 s; SHA-256 (worker_threads) 522/109/80 ms; 5 mln qator yig'indisi 7,3 ms; fastify bilan 48 ta paket.
 - 1.10 da tushuntirilgan: JVM, bytecode, JIT va warm-up, heap/`MaxRAMPercentage`, GC tanlovi, AOT cache, virtual thread, DI, sealed/record,
   `==` va `equals`. 1.11 da: null-safety, suspend/continuation, structured concurrency, dispatcher va bloklash, bekor qilishni yutish, platform type.
   1.12 da: Task/await va thread pool starvation, `CancellationToken`, LINQ va deferred execution, EF Core'da `ToList()` chegarasi, `decimal`, Native AOT.
   1.13 da: GIL va free-threaded, worker process'lar, asyncio'da loop bloklanishi, type hint/mypy/Pydantic, virtual muhit, dekorator, generator.
-  1.14 Node.js'da farqqa urg'u bering: TypeScript (tur o'chirilishi, `unknown`, runtime tekshiruv), Promise va unhandled rejection, stream, worker_threads,
-  npm xavfsizligi. Event loop bloklanishi 1.7 da Node misolida ko'rsatilgan, qisqa eslatib o'tish kifoya.
+  1.14 da: event loop tartibi, turlar o'chirilishi, `unknown`, unhandled rejection, stream/backpressure, npm xavfsizligi, worker_threads, libuv oqimlari.
+  1.15 PHP'da farqqa urg'u bering: "har so'rov toza boshlanadi" modeli, PHP-FPM worker'lari va OPcache, Laravel/Symfony, Composer, FrankenPHP/Octane, zamonaviy turlar.
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi.
 - Yangi til vositalarini tizimga o'rnatmay, scratchpad'ga yuklab ishlatish mumkin. GitHub'dan yuklash sekin (~120 KB/s): fayl `curl -r` bilan
   bo'laklab parallel olinadi va checksum tekshiriladi (PyPI ham sekin: g'ildirakni bo'laklab olib, `uv pip install --find-links`). Darsdagi kod sinalgan fayldan ko'chirilsin.
@@ -181,3 +182,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 12 | 2026-12-28 | **1.11 Kotlin** — 15 bo'lim; viz: `1-11-scopes` (coroutineScope/supervisorScope/GlobalScope simulyatori), to'xtab turish sequence | Kotlin 2.5.0, Ktor 3.6.3, JDK 25: servis, 5 ta test, SIGTERM sinovi, alohida misol va mashqlar ishga tushirildi; viz modeli 12 holatda haqiqiy coroutine bilan mos keldi. Loyiha Maven bilan yig'ildi, Gradle sinalmagan. "Best practices" dagi juft parchalar va Spring + Kotlin sinalmagan. Java'dan o'tish senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 13 | 2026-12-28 | **1.12 C#** — 15 bo'lim; viz: `1-12-linq-border` (`ToList()` joyi, SQL va o'lchangan narx), bekor qilish tokeni sxemasi | .NET 10.0.405 (Linux): servis, 3 ta test, Native AOT nusxasi, EF Core + SQLite so'rovlari, SIGTERM, client ketganda bekor qilish, starvation (3 marta, mediana), alohida misol va mashqlar ishga tushirildi. "Best practices" juft parchalari, `dotnet-counters`/`dotnet-stack` va Singleton + DbContext sinalmagan. "Tushlikdagi qotish" senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 14 | 2026-12-28 | **1.13 Python** — 15 bo'lim; viz: `1-13-gil` (ish turi, ishchilar va uch usul, o'lchangan), uch worker sxemasi | Python 3.14.4 (oddiy va free-threaded), FastAPI 0.169: servis, 3 ta test, mypy strict, SIGTERM, loop bloklanishi (3 marta, mediana), alohida misol va mashqlar ishga tushirildi. `uv sync` tarmoq sekinligidan oxirigacha yetmadi, paketlar `uv pip install` bilan o'rnatildi. "Best practices" juft parchalari, bir nechta worker bilan Uvicorn, Django va `create_task` yo'qolishi sinalmagan. Tavsiyalar senariysi namunaviy. Desktop va 390px da ko'rildi. Umumiy tuzatish: telefonda `BarChart` ustunlari ko'rinmas edi |
+| 15 | 2026-12-28 | **1.14 JavaScript / TypeScript (Node.js)** — 15 bo'lim; viz: `1-14-event-loop` (bajarilish tartibini topish o'yini), TypeScript himoyasi chegarasi sxemasi | Node 24.14, Fastify 5.12, TypeScript 7.1: servis, 3 ta test, `tsc` strict, SIGTERM (3 marta), alohida misol va mashqlar ishga tushirildi. Tartib 100 marta bir xil chiqdi. Stream xotirasi 3 marta o'lchandi. "Best practices" juft parchalari, `npm ci --ignore-scripts`, `UV_THREADPOOL_SIZE` ta'siri va ESLint qoidasi sinalmagan. BFF senariysi namunaviy. Desktop va 390px da ko'rildi |
