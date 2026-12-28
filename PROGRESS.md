@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **22 / 798** |
-| Oxirgi tayyor mavzu | 2.3 — Funksional |
-| **Keyingi mavzu** | **2.4 — Hodisaga asoslangan (event-driven)** (`src/content/topics/2-4.tsx`) |
+| Tayyor mavzular | **23 / 798** |
+| Oxirgi tayyor mavzu | 2.4 — Hodisaga asoslangan (event-driven) |
+| **Keyingi mavzu** | **2.5 — Deklarativ** (`src/content/topics/2-5.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" → Paradigmalar |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 22 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 23 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 2.4 Hodisaga asoslangan (event-driven).
+- Chala qolgan ish yo'q. Keyingisi: 2.5 Deklarativ.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -174,8 +174,8 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   inlining (0,26/0,61 ns), rekursiya chegarasi, bayroq parametr, yashirin tartib.
   2.2 da: obyekt/klass/shaxs, Tell Don't Ask, `Cart` va `Order.Cancel(now)` + `Service` + `Repo`, entity va value object, anemic/rich model, receiver, `this`, Python klass maydoni, god object.
   2.3 da: sof funksiya, closure, `pipe`/`Rule`, functional core/imperative shell (`reorder.Plan`), eager/lazy (`iter.Seq`), memoize, reduce+spread O(n²) (10 000 da 12 s), shallow copy.
-  2.4 Event-driven'da urg'u: hodisa va buyruq farqi, publish/subscribe bitta process ichida (event bus), o'sha chek `OrderPaid` hodisasiga reaksiya sifatida, sync/async obunachi, xato va tartib,
-  hodisani yo'qotish; broker (Kafka/RabbitMQ) va outbox faqat tilga olinsin (1.7 va 15–17-bo'limlar).
+  2.4 da: hodisa/buyruq, generic event bus (`bus.Subscribe/Publish/Async`), xatoni yakkalash, xotiradagi navbat yo'qolishi, takror hodisa (`seen`), EventEmitter sinxronligi va listener oqishi.
+  2.5 Deklarativ'da urg'u: "qanday" o'rniga "nima", SQL, regex, HTML/CSS, YAML/Terraform, JSON Schema; o'sha chek SQL so'rovi va qoidalar jadvali bilan; rejalashtiruvchi (EXPLAIN), abstraksiya teshigi.
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
 - Yangi til vositalarini tizimga o'rnatmay, scratchpad'ga yuklab yoki rasmiy Docker image'dan (vaqtinchalik `lsn-*` konteyner) ishlatish mumkin. GitHub'dan yuklash sekin (~120 KB/s): fayl `curl -r` bilan
@@ -214,3 +214,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 21 | 2026-12-28 | **2.1 Protsedurali** — 15 bo'lim; viz: `2-1-call-stack` (stekni qadamma-qadam ko'rish), buyurtma protsedurasi sxemasi | Go 1.26, Node 24, Python 3.14: hamma misol, testlar (`-race`), mashqlar ishga tushirildi; global holat 3 marta (har safar 99/100), inlining benchmark'i, rekursiya chegarasi va Go'da stek to'lishi (recover ushlamadi, chegara 64 MB ga tushirilgan) sinaldi. "Best practices" juft parchalari ishga tushirilmagan. Yo'qolgan tovar senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 22 | 2026-12-28 | **2.2 Obyektga yo'naltirilgan (OOP)** — 15 bo'lim; viz: `2-2-objects` (uch nom, ikki obyekt), service/obyekt sxemasi | Go 1.26, Node 24, Python 3.14: savat uch tilda, `Order.Cancel` va service testlari (`-race`), tuzoqlar va mashqlar ishga tushirildi; metodlar xotirasi (Node) va chaqiruv narxi (Go) o'lchandi. `version` ustuni bilan himoya va "Best practices" juft parchalari sinalmagan. Ikki marta qaytarilgan pul senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 23 | 2026-12-28 | **2.3 Funksional** — 15 bo'lim; viz: `2-3-pipeline` (eager/lazy chaqiruvlar soni), sof yadro va qobiq sxemasi | Go 1.26, Node 24, Python 3.14: chek uch tilda, `reorder` testlari, lazy quvur, tuzoqlar va mashqlar ishga tushirildi; reduce+spread (5000 va 10 000 da 1 martadan) va Go quvuri o'lchandi. Vizdagi lazy sonlari Go bilan mos, eager sonlari hisoblangan. `Run` qobig'i haqiqiy baza bilan va "Best practices" juft parchalari sinalmagan. Bonus senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 24 | 2026-12-28 | **2.4 Hodisaga asoslangan (event-driven)** — 15 bo'lim; viz: `2-4-event-bus` (uch xil bus, SMS xatosi), kim kimni biladi sxemasi | Go 1.26, Node 24, Python 3.14: generic `bus` va `Async` (testlar `-race`), chek uch tilda, yo'qolgan hodisalar (3 marta, 81/100), Node tuzoqlari va mashqlar ishga tushirildi; Publish vaqti o'lchandi. Viz 6 holatda Go o'lchovi bilan mos. Outbox, broker, hodisalar halqasi va "Best practices" juft parchalari sinalmagan. Yo'qolgan bonus senariysi namunaviy. Desktop va 390px da ko'rildi |
