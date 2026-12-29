@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **27 / 798** |
-| Oxirgi tayyor mavzu | 2.8 — Polimorfizm |
-| **Keyingi mavzu** | **2.9 — Abstraksiya** (`src/content/topics/2-9.tsx`) |
+| Tayyor mavzular | **28 / 798** |
+| Oxirgi tayyor mavzu | 2.9 — Abstraksiya |
+| **Keyingi mavzu** | **2.10 — Kompozitsiya va meros orasida tanlash** (`src/content/topics/2-10.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" → OOP |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 27 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 28 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 2.9 Abstraksiya.
+- Chala qolgan ish yo'q. Keyingisi: 2.10 Kompozitsiya va meros orasida tanlash.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -183,9 +183,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   (`addAll`), konstruktorda override, MRO, mixin, Template Method (`Report`), shartnoma testi; o'lchov: chuqurlik tekin, `super()` zanjiri 10 qavatda Python 374 ns, Node 109 ns.
   2.8 da: `delivery.Method` (`Courier` 25 000 + 5 km dan keyin 3 000/km, `Post` 15 000 + 2 000/kg, `Pickup` 5 000, 10 kg gacha), `Cheapest`, `quotes.Provider/Func/WithTimeout/Collect`, union + `never`, expression problem,
   generic `MinBy`, overload va override, nil interface, `Fallback` kanal; o'lchov: Node'da bitta joydan 4 turgacha 1,1 ns, 5 tadan 7,4 ns (megamorphic).
-  2.9 Abstraksiya'da urg'u: tafsilotni olib tashlash va to'g'ri daraja, chuqur/sayoz modul (Ousterhout), noto'g'ri abstraksiya narxi (DRY'ga shoshilish, uch marta qoidasi, bayroqlar ko'payishi), bir funksiyada bir daraja,
-  qatlamlar (repo SQL'ni yashiradi, lekin tranzaksiya va N+1 sizadi). Inkapsulyatsiya (2.6), interface (2.8) va "leaky" ning `date()` misoli (2.5) takrorlanmasin. Misol — fayl/rasm saqlash (disk, S3) yoki to'lov.
-  2.10 Kompozitsiya va meros alohida: chuqurlashmang.
+  2.9 da: `images.Disk/Memory` (`Put` atomik: temp + `Chmod` + `Sync` + `Rename`), bitta funksiyada bitta daraja, chuqur/sayoz modul, bayroqlar (`formatOrder`) va takror, xato tarjimasi (`ErrNotFound`), yashirin narx
+  (`Exists` siklda), `cache.Get(key, load)` (singleflight g'oyasi); o'lchov: 100 KB `WriteFile` 0,10, `Put` 1,23 ms; bir vaqtda o'qishda `WriteFile` 99,9% chala.
+  2.10 da urg'u: bitta masalani ikki usulda (belgilar ko'payganda klasslar portlashi: yetkazish × o'ram × tezlik), kompozitsiya va delegatsiya, dekorator (`WithTimeout` 2.8 da bor), strategiya, bola/ota o'rniga maydon, merosdan
+  kompozitsiyaga refaktoring qadamlari, qachon meros to'g'ri (2.7 dagi `AppError`, framework). LSP, mo'rt asos klass va embedding tuzog'ini takrorlamang, havola bering.
 - Darsdagi `output` ni qo'lda yozmang: shablondagi kodni ishga tushirib, avtomatik solishtiring (2.6 da `.ts` fayl modul bo'lmagani uchun xato jim o'tgani shunday topildi).
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
@@ -195,6 +196,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   `bundle add` osilib qolsa: gem'larni `gem install` bilan alohida olib, `bundle install --local`.
 - Maxsus viz ichida `ul/li` ishlatmang: `.lesson-body ul/li` uslubi nuqta va chekinish qo'shadi. `div role="list"` yozing.
 - Tarmoq kechikishini taqlid qilish (root kerak emas): `unshare -Urn`, ichida `ip link set lo up` va `tc qdisc add dev lo root netem delay 25ms`.
+- `/tmp` va scratchpad — tmpfs (xotira): disk tezligi yoki `fsync` ni o'lchash uchun `/var/tmp` da vaqtinchalik papka oching va o'chiring.
 - `LineChart` da sonli `x` haqiqiy masofada, matnli `x` teng oraliqda chiziladi.
 - Sahifani telefon kengligida ham tekshiring (390px): yon tomonga toshish bo'lmasin.
 
@@ -230,3 +232,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 26 | 2026-12-29 | **2.6 Inkapsulyatsiya** — 15 bo'lim; viz: `2-6-leak` (ochiq maydon, ro'yxatning o'zi, nusxa), kirish/chiqish eshiklari sxemasi | Go 1.26, Node 24, Python 3.14: `Order` uch tilda, invariant testi (50 000 tasodifiy amal), snapshot, `internal`/`exports`, tuzoqlar va mashqlar ishga tushirildi, hamma `output` avtomatik solishtirildi. Viz mantig'i Go bilan 1092 ketma-ketlikda mos. Nusxa/iterator narxi o'lchandi (5 marta, mediana). Java/C# haqidagi qatorlar, `CHECK` cheklovi va "Best practices" juft parchalari sinalmagan. Kechki hisobot senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 27 | 2026-12-29 | **2.7 Meros** — 15 bo'lim; viz: `2-7-lookup` (metod qidirish zanjiri qadamma-qadam), xatolar oilasi sxemasi | Node 24, Java 17, Python 3.14, Go 1.26: buyurtma uch tilda, embedding, `AppError` bilan HTTP server, tuzoqlar va mashqlar ishga tushirildi, hamma `output` avtomatik solishtirildi. Viz 12 holatda haqiqiy JS klasslari bilan mos. Meros chuqurligi va `super()` narxi Python va Node'da o'lchandi (7 marta, mediana). "Best practices" juft parchalari, mypy'ning `@final` tekshiruvi, Kotlin/C#/PHP/Ruby/Rust haqidagi qatorlar sinalmagan. `BaseRepo` senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 28 | 2026-12-29 | **2.8 Polimorfizm** — 15 bo'lim; viz: `2-8-change` (yangi tur/amal nechta faylni o'zgartiradi), provayderlar sxemasi | Go 1.26, Node 24, Java 17, Python 3.14, tsc 5.9: yetkazish usullari uch tilda, `quotes` (`-race`), union to'liqligi, tuzoqlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi. Viz sonlari `tsc` bilan 45 holatda mos. Megamorphic chaqiruv o'lchandi (7 marta, mediana). mypy bilan `Protocol`, Kotlin/Rust/C# haqidagi gaplar va "Best practices" juft parchalari sinalmagan. Bepul yetkazish senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 29 | 2026-12-29 | **2.9 Abstraksiya** — 15 bo'lim; viz: `2-9-zoom` (besh daraja, talab o'zgarganda qaysi qavat o'zgaradi), xato tarjimasi sxemasi | Go 1.26, Node 24, Python 3.14: `images` moduli (ikki variant, `-race`), handler, `cache` (synctest, `-race`), tuzoqlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi. Yadro darajasi haqiqiy `strace`. Yozish vaqti va chala o'qish NVMe/ext4 da o'lchandi (3 marta). Topilma: `os.CreateTemp` 0600 beradi, `Put` ga `Chmod` qo'shildi. S3 varianti, papkani `Sync` qilish va "Best practices" juft parchalari sinalmagan. Eksport senariysi namunaviy. Desktop va 390px da ko'rildi |
