@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **30 / 798** |
-| Oxirgi tayyor mavzu | 2.11 — Statik va dinamik tiplash |
-| **Keyingi mavzu** | **2.12 — Kuchli va zaif tiplash** (`src/content/topics/2-12.tsx`) |
+| Tayyor mavzular | **31 / 798** |
+| Oxirgi tayyor mavzu | 2.12 — Kuchli va zaif tiplash |
+| **Keyingi mavzu** | **2.13 — Xatolarni boshqarish: exception va qiymat sifatida** (`src/content/topics/2-13.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 30 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 31 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 2.12 Kuchli va zaif tiplash.
+- Chala qolgan ish yo'q. Keyingisi: 2.13 Xatolarni boshqarish: exception va qiymat sifatida.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -190,8 +190,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 - 2.11 da: tur o'zgaruvchiga/qiymatga tegishli, inference, gradual typing, chegara (`Parse`, `DisallowUnknownFields`, yo'q maydon → 0), sxemadan tur (`object()`, `Infer`), domen turlari (Go `OrderID`/`Som`, TS `brand`, `ID[T]`),
   `// @ts-check`, unsound TS, `noUncheckedIndexedAccess`, `any` tarqalishi, "parse, don't validate"; o'lchov: 300 fayl tsc 0,80/0,39 s, go build 0,26/0,05 s; 100 buyurtma JSON.parse 15,7, sxema bilan 55 µs;
   1 mln int: Go `[]int` 8, `[]any` 24, Python list 40 MB.
-- 2.12 Kuchli va zaif tiplash: implicit konversiya (JS `==`, `+`, `[] + {}`; PHP `"10" == "1e1"`; SQL va MySQL'da matn-son solishtirish; C'da int/pointer va aylanish), Python/Go nega rad etadi, to'rt katakli xarita (statik/dinamik × kuchli/zaif),
-  real xatolar: son bo'lib ketgan telefon raqami, `"0"` va `false`, katta ID JS'da yaxlitlanishi. PHP `==` va strict_types 1.15 da bor: takrorlamang, havola bering. 2.11 dagi "Songa matn berildi" misolidan davom eting.
+- 2.12 da: implicit/explicit konversiya, to'rt katak, "12 ta klaviatura" (`1 + "2"`), JS'ning to'rt qoidasi, `Number/parseInt/int/Atoi` farqi, `config.Load` (hamma xato birdan, `ParseDuration`), Go'da `int32()` kesilishi, C'da ishora va baytlar,
+  `"false"` rostligi, YAML 1.1 (`NO`, `1.10`, `22:22`), SQLite `STRICT`, `Som.UnmarshalJSON`; o'lchov (PostgreSQL 17, 1 mln qator): `id = $1` bigint 0,011, numeric parametr bilan 61,5 ms (ustun aylantiriladi, indeks ishlamaydi).
+- 2.13 Xatolarni boshqarish: exception va qiymat sifatida: ikki uslub bitta masalada (buyurtma: savat → to'lov → baza), xato turlari (kutilgan/kutilmagan, dasturchi xatosi), o'rash va `errors.Is/As/Join`, stack trace, `finally`/`defer`, bir marta log qilish,
+  yutilgan xato, chegarada HTTP javobga aylantirish, retry qilsa bo'ladigan xato, `panic`/`recover`. Takrorlamang, havola bering: `AppError` oilasi (2.7), xato tarjimasi `ErrNotFound` (2.9), Rust `Result`/`?` (1.17), let it crash (1.18), unhandled rejection (1.14).
 - Darsdagi `output` ni qo'lda yozmang: shablondagi kodni ishga tushirib, avtomatik solishtiring (2.6 da `.ts` fayl modul bo'lmagani uchun xato jim o'tgani shunday topildi).
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
@@ -240,3 +242,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 29 | 2026-12-29 | **2.9 Abstraksiya** — 15 bo'lim; viz: `2-9-zoom` (besh daraja, talab o'zgarganda qaysi qavat o'zgaradi), xato tarjimasi sxemasi | Go 1.26, Node 24, Python 3.14: `images` moduli (ikki variant, `-race`), handler, `cache` (synctest, `-race`), tuzoqlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi. Yadro darajasi haqiqiy `strace`. Yozish vaqti va chala o'qish NVMe/ext4 da o'lchandi (3 marta). Topilma: `os.CreateTemp` 0600 beradi, `Put` ga `Chmod` qo'shildi. S3 varianti, papkani `Sync` qilish va "Best practices" juft parchalari sinalmagan. Eksport senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 30 | 2026-12-29 | **2.10 Kompozitsiya va meros orasida tanlash** — 15 bo'lim; viz: `2-10-layers` (o'ramlar tartibi simulyatori), so'rov yo'li sxemasi. OOP guruhi tugadi | Go 1.26, Node 24, Python 3.14: qo'shimchalar uch xil usulda, `client` o'ramlari (synctest, `-race`), `Flusher`/`Unwrap`, tuzoqlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi. Viz Go bilan 195 holatda (65 tartib × 3) mos. O'ram narxi o'lchandi (5 marta, mediana); 2ⁿ grafigi — hisob. Spring `@Transactional`, Kotlin `by` haqidagi gaplar va "Best practices" juft parchalari sinalmagan. Ikki marta yechilgan pul senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 31 | 2026-12-29 | **2.11 Statik va dinamik tiplash** — 15 bo'lim; viz: `2-11-when` (6 xato × 5 til: xato qachon ko'rinadi), chegara sxemasi | Go 1.26, Node 24, Python 3.14, mypy 2.5, tsc 5.9: hamma misol, xato xabarlari va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 30 katakda haqiqiy natija bilan mos. Tekshiruv vaqti (sun'iy 300 fayl, 5 marta), sxema narxi va xotira o'lchandi. 15% (ICSE 2017) va Mars Climate Orbiter ma'lumotlari internetdan tekshirildi. sqlc, OpenAPI, Pyre/Sorbet, linter qoidasi va "Best practices" juft parchalari sinalmagan. Bo'sh hisobot senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 32 | 2026-12-29 | **2.12 Kuchli va zaif tiplash** — 15 bo'lim; viz: `2-12-mix` (7 ifoda × 5 til: aylantiradimi, rad etadimi), "2" ning yo'li sxemasi | Go 1.26, Node 24, Python 3.14, PHP 8.5, gcc, PostgreSQL 17 (vaqtinchalik konteynerlar, o'chirildi), PyYAML 6: hamma misol va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 35 katakda haqiqiy natija bilan mos. Indeks va parametr turi o'lchandi (20 marta, mediana). MySQL xulqi, PHP 7 va Python 2 haqidagi gaplar hujjatlarga tayanadi, sinalmagan; `auto_explain` va "Best practices" dagi TS parchalari ham sinalmagan. Baza 100% senariysi namunaviy. Umumiy tuzatish: uzun nomli "Keyingi" tugmasi telefonda sahifani toshirardi (`learn/[slug]/page.tsx`); 31 darsning hammasi 390px da tekshirildi. Desktop va 390px da ko'rildi |
