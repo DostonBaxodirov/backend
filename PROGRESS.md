@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **37 / 798** |
-| Oxirgi tayyor mavzu | 2.18 — Paket menejerlari |
-| **Keyingi mavzu** | **2.19 — Serializatsiya va deserializatsiya** (`src/content/topics/2-19.tsx`) |
-| Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" |
+| Tayyor mavzular | **38 / 798** |
+| Oxirgi tayyor mavzu | 2.19 — Serializatsiya va deserializatsiya |
+| **Keyingi mavzu** | **3.1 — Big O** (`src/content/topics/3-1.tsx`) |
+| Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 3-bo'lim "Algoritmlar va ma'lumotlar tuzilmalari" → Murakkablik |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 37 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 38 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 2.19 Serializatsiya va deserializatsiya (2-bo'limning oxirgi darsi).
+- Chala qolgan ish yo'q. 2-bo'lim tugadi. Keyingisi: 3.1 Big O (3-bo'lim "Algoritmlar va ma'lumotlar tuzilmalari", "Murakkablik" guruhining birinchisi).
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -204,8 +204,11 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   o'lchov: `^(\w+\s?)*$` 28 harf + `!`: Go 0,002 ms, Node 1,4 s (sovuq 12,4), Python 13,5 s, PHP xato (backtrack limit), Ruby/Java tez (memoization, `\1` bilan Java 9,9 s); `/\s+$/` 40 000 bo'sh joyda 479 ms; Go'da log qatori regex 954, `strings` 94 ns.
 - 2.18 da: manifest/registry/lock, `^`/`~`/0.x, olmos muammosi va ikki nusxa (`instanceof` false, `overrides`), `lockcheck` (CI vositasi, `Policy`), Go MVS (`build`), `go.sum` hash ekani, EINTEGRITY va checksum mismatch, dependency confusion (pip 99.0.0 ni oldi, uv `explicit` index), `semver.Match`, 50 qatorli npm registry; left-pad (2016), chalk/debug (2025);
   o'lchov: shu saytda 15 → 411 paket (lock'da 485), `npm ci` keshdan 4,4 s. Sinov paketlari `money/pay/sms` faqat scratchpad'da yasalgan.
-- 2.19 Serializatsiya va deserializatsiya: xotiradagi obyekt → baytlar → obyekt. Mazmuni: matnli (JSON, YAML, XML, CSV) va ikkilik (Protobuf, MessagePack, gob) formatlar, hajm va tezlik o'lchovi, sxema evolyutsiyasi (maydon qo'shish/o'chirish/raqam), JSON tuzoqlari (katta sonlar 2^53, float, vaqt/zona, null/yo'q/bo'sh, `omitempty`/`omitzero`, takror kalit),
-  oqim bilan o'qish (`json.Decoder`, NDJSON), endianness va varint (qo'lda kichik kodlovchi), xavfsiz deserializatsiya (pickle/Java ObjectInputStream, faqat himoya: ishonchsiz ma'lumotga ishlatmaslik, hajm chegarasi), DTO va domen obyektini ajratish. `Snapshot/FromSnapshot` va yopiq maydon 2.6 da, sxema/`Parse` 2.11 da, `Som.UnmarshalJSON` 2.12 da bor: takrorlamang.
+- 2.19 da: matnli/ikkilik, sxemali va o'zini tasvirlaydigan formatlar, endianness, varint, backward/forward compatibility, borib-kelishda yo'qoladigan narsalar (JS/Python/Go), oqim bilan o'qish, `events` paketi (konvert `type`+`v`, V1/V2, golden test, `ErrUnknown`), o'z protobuf kodlovchimiz va notanish maydondan o'tadigan
+  dekoder (fuzz), raqamni qayta ishlatish xavfi va `reserved`, DTO, `MaxBytesReader`, `Field[T]` (PATCH uch holati), pickle xavfi, 2^53, zonasiz sana, nil slice → null, takror kalit; o'lchov: bitta buyurtma XML 277, gob 236, JSON 195, MessagePack 139, Protobuf 76 bayt; 10 000 tasi gzip bilan JSON 164, Protobuf 125 KB;
+  JSON yozish/o'qish 596/2 792 ns, jsonv2 910/1 459, Protobuf 309/644; 98 MB fayl butunlay 238 MB, oqim bilan 7–8 MB. JSON (chuqur), Protobuf va gRPC ning alohida darslari keyin keladi: u yerda sim formatini takrorlamang.
+- 3.1–3.4 "Murakkablik" guruhi: 3.1 Big O (o'sish tartibi, ta'rif, eng yomon/o'rtacha holat, konstanta va past darajalar, Θ va Ω, qachon Big O aldaydi), 3.2 Vaqt murakkabligi (kodni qarab hisoblash: sikllar, rekursiya, master teorema), 3.3 Xotira murakkabligi (qo'shimcha xotira, rekursiya stegi, vaqt-xotira savdosi),
+  3.4 Amortizatsiyalangan tahlil (append, hash rehash). 3.1 da chuqurlashmay, qolganlarini tegishli darsga qoldiring. Misol do'kondan: mahsulot qidirish, takror buyurtmani topish, bir-biriga mos juftlar. Slice o'sishi (28 → 1 ajratish) 2.14 da, reduce+spread O(n²) 2.3 da, indeks (25 → 0,08 ms) 1.19 da bor: ularga `<Link>` bering, takrorlamang.
 - `npm ci` hash xatosida bir necha marta uzoq kutib qayta urinadi (2 daqiqadan ko'p): sinovda `--fetch-retries=0` bering. Uzoq buyruqlarga `timeout` va `</dev/null` qo'ying.
 - Darsdagi `output` ni qo'lda yozmang: shablondagi kodni ishga tushirib, avtomatik solishtiring (2.6 da `.ts` fayl modul bo'lmagani uchun xato jim o'tgani shunday topildi).
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
@@ -262,3 +265,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 36 | 2026-12-29 | **2.16 Kompilyatsiya, interpretatsiya, JIT** — 15 bo'lim; viz: `2-16-vm` (formula → leksema → daraxt → bytecode → stek, qadamma-qadam), uch yo'l sxemasi | Go 1.26, Python 3.14, Node 24, Java 17, gcc: `formula` va `tariff` paketlari (`-race`, 2000 tasodifiy formula), server `curl` bilan, bytecode va mashina kodi chiqishlari, mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 9 holatda Go bilan qadamma-qadam mos. V8 bosqichlari, tillar bo'yicha sikl, start, deopt, PGO, shablon o'lchandi (3–5 marta, mediana). Alpine'da glibc fayli va arm64 fayl xatosi konteynerda haqiqatan olindi. Topilma: Go'da bytecode VM daraxtdan tez chiqmadi, darsda aytilgan. PyPy, GraalVM, CEL, `docker buildx`, ko'p bosqichli Dockerfile va "Best practices" juft parchalari sinalmagan. Savat senariysi namunaviy (o'lchovi haqiqiy). Desktop va 390px da ko'rildi |
 | 37 | 2026-12-29 | **2.17 Regular expressions** — 15 bo'lim; viz: `2-17-backtrack` (orqaga qaytadigan dvigatel qadamma-qadam, tekshiruvlar soni), bitta so'rov hammani kutdirgani sequence | Go 1.26, Node 24, Python 3.14, Java 17, PHP 8.5, Ruby 4.0 (vaqtinchalik konteynerlar): hamma misol, testlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 4392 holatda haqiqiy `RegExp` natijasi va Go dvigatelining tekshiruvlar soni bilan mos. ReDoS vaqti, event loop bloklanishi (o'z serverimizda), qirqish naqshi, regex va oddiy funksiyalar o'lchandi (3 marta, mediana; PHP, Ruby va 28 harfli sovuq o'lchovlar 1 martadan). Stack Overflow (2016) va Cloudflare (2019) faktlari internetdan tekshirildi. Rust, .NET, Kubernetes qayta ishga tushirishi va "Best practices" dagi parol parchalari sinalmagan. Ism maydoni senariysi namunaviy (o'lchovi haqiqiy). Desktop va 390px da ko'rildi |
 | 38 | 2026-12-29 | **2.18 Paket menejerlari** — 15 bo'lim; viz: `2-18-resolve` (npm, pip, Go bir ziddiyatni qanday yechadi), `npm install`/`npm ci` sxemasi | npm 11.9, Go 1.26, pip 25.1, uv 0.11, o'zimiz yozgan mahalliy npm registry, fayl Go proxy va wheel papkasi: ikki nusxa xatosi, lock'li/locksiz o'rnatish, `overrides`, buzilgan arxiv, o'rnatish skripti, dependency confusion, `lockcheck`, MVS va mashqlar ishga tushirildi, `output` lar solishtirildi; viz 96 holatda haqiqiy menejerlar bilan mos, `semver.Match` 6912 juftlikda npm kutubxonasi bilan mos. left-pad (2016) va chalk/debug (2025) internetdan tekshirildi. Cargo, Maven, Composer, Bundler, pnpm qatorlari, `npm audit`, `govulncheck`, Dockerfile, CI YAML va `GOPRIVATE` sinalmagan. Juma deploy senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 39 | 2026-12-29 | **2.19 Serializatsiya va deserializatsiya** — 15 bo'lim; viz: `2-19-bytes` (bitta obyekt JSON/MessagePack/Protobuf baytlarida, bo'laklar ma'nosi), eski va yangi servis sequence. 2-bo'lim tugadi | Go 1.26, Node 24, Python 3.14, protoc 3.21, protobuf-go 1.36, msgpack: hamma misol, testlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 42 holatda haqiqiy kutubxonalar bilan bayt-bayt mos, o'z kodlovchimiz ham kutubxona bilan bir xil. Dekoder 1,9 mln tasodifiy kirishda (fuzz) yiqilmadi. Hajm, tezlik (3 marta, mediana) va oqim xotirasi o'lchandi. Twitter `id_str` va CVE-2015-4852 internetdan tekshirildi. Avro, CBOR, Parquet, CSV/YAML qatorlari, Java/PHP deserializatsiyasi, dead letter queue, webhook imzosi sinalmagan. Bonus senariysi namunaviy. Desktop va 390px da ko'rildi |
