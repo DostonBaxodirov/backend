@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **33 / 798** |
-| Oxirgi tayyor mavzu | 2.14 — Xotira boshqaruvi: stack va heap |
-| **Keyingi mavzu** | **2.15 — Garbage collection** (`src/content/topics/2-15.tsx`) |
+| Tayyor mavzular | **34 / 798** |
+| Oxirgi tayyor mavzu | 2.15 — Garbage collection |
+| **Keyingi mavzu** | **2.16 — Kompilyatsiya, interpretatsiya, JIT** (`src/content/topics/2-16.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 33 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 34 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 2.15 Garbage collection.
+- Chala qolgan ish yo'q. Keyingisi: 2.16 Kompilyatsiya, interpretatsiya, JIT.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -196,8 +196,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   keng `except`, `finally` ichidagi `return`, timeout — noma'lum holat (`pending`), `prices.Import` (hamma xato birdan), `retry.Do` + `Permanent`; o'lchov: bitta xato 1→100 qavatda Node 2,2→9,8, Python 0,2→8,1, Java 0,47→5,6, Go 0,001→0,63 µs.
 - 2.14 da: freym va heap, escape analysis (`-gcflags=-m`, `make([]byte, n)` 32 baytgacha stekda), mcache/mcentral, ASan (use-after-free, leak), `appendRow`, slice o'sishi, qiymat/ko'rsatkich, kesilgan slice ushlab turishi (`bytes.Clone`; Node `slice`), kichraymaydigan map,
   `KeepAlive`, RSS va heap, OOM 137, halqali bufer, `sync.Pool` xatosi, `&o` siklda; o'lchov: 64 B heap 32, stack 2 ns; append 28 → 1 ajratish (0,87 → 0,17 ms); 1 mln struct 1,5, sochilgan ko'rsatkich 7,8 ms; goroutine stegi 2,1 KB dan.
-- 2.15 Garbage collection: ildizlar va tiriklik, mark-sweep, uch rang va write barrier (sodda), avlodli GC (Java, .NET, V8, Python), havola sanog'i va halqa, pauza va throughput, Go `GOGC`/`GOMEMLIMIT` (o'lchov: `gctrace`), GC death spiral, pauzani p99 da ko'rish,
-  weak havola va finalizer. JVM GC tanlovi 1.10 da, BEAM process heap'i 1.18 da bor. 2.14 dagi `KeepAlive`, `sync.Pool`, RSS ni takrorlamang, havola bering.
+- 2.15 da: ildizlar, uch rang, write barrier, avlodlar, assist, `mini` mark-sweep (Go), halqa va `weakref` (Python), `memory.LimitFromCgroup/WriteMetrics`, `gctrace` o'qish, `weak.Pointer` + `AddCleanup` keshi, ko'rsatkichsiz map; o'lchov: GOGC 25/100/200 → 2,16/1,35/1,25 s,
+  GOMEMLIMIT 230 MB (tirik 225) da 5,36 s va p99.9 27 ms; JDK 17 eng uzun pauza Serial 133, Parallel 110, G1 17,5, ZGC 0,014 ms (lekin allocation stall 155 ms); 5 mln map GC: `*Text` 69, `Text` 10, `Flat` 0,7 ms.
+- 2.16 Kompilyatsiya, interpretatsiya, JIT: manbadan mashina kodigacha (leksema → AST → bytecode/IR → mashina), bitta funksiyani har bosqichda ko'rsatish (`dis`, `node --print-bytecode`, `go tool compile -S`), kichik interpretator yozish, AOT va JIT farqi, deoptimizatsiya,
+  start/tezlik/hajm almashinuvi, optimizatsiyalar (inlining, constant folding), kross-kompilyatsiya, transpilyatsiya. JVM warm-up va AOT cache 1.10 da, Native AOT 1.12 da, OPcache/JIT 1.15 da, YJIT 1.16 da, megamorphic 2.8 da bor: takrorlamang, raqamlariga havola bering.
 - Darsdagi `output` ni qo'lda yozmang: shablondagi kodni ishga tushirib, avtomatik solishtiring (2.6 da `.ts` fayl modul bo'lmagani uchun xato jim o'tgani shunday topildi).
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
@@ -249,3 +251,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 32 | 2026-12-29 | **2.12 Kuchli va zaif tiplash** — 15 bo'lim; viz: `2-12-mix` (7 ifoda × 5 til: aylantiradimi, rad etadimi), "2" ning yo'li sxemasi | Go 1.26, Node 24, Python 3.14, PHP 8.5, gcc, PostgreSQL 17 (vaqtinchalik konteynerlar, o'chirildi), PyYAML 6: hamma misol va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 35 katakda haqiqiy natija bilan mos. Indeks va parametr turi o'lchandi (20 marta, mediana). MySQL xulqi, PHP 7 va Python 2 haqidagi gaplar hujjatlarga tayanadi, sinalmagan; `auto_explain` va "Best practices" dagi TS parchalari ham sinalmagan. Baza 100% senariysi namunaviy. Umumiy tuzatish: uzun nomli "Keyingi" tugmasi telefonda sahifani toshirardi (`learn/[slug]/page.tsx`); 31 darsning hammasi 390px da tekshirildi. Desktop va 390px da ko'rildi |
 | 33 | 2026-12-29 | **2.13 Xatolarni boshqarish: exception va qiymat sifatida** — 15 bo'lim; viz: `2-13-path` (xatoning yo'li: uslub, xato turi, yutish), bitta xato va uch o'quvchi sxemasi | Go 1.26, Python 3.14, Node 24: hamma misol, testlar (`-race`, synctest) va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 12 holatda Go va Python dasturlarining haqiqiy izi bilan mos. Xato narxi Java 17, Node, Python, Go da o'lchandi (sun'iy rekursiya). Dead letter, checked exception, `errcheck`, bank bilan holatni solishtirish va "Best practices" juft parchalari sinalmagan. Bo'sh qidiruv senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 34 | 2026-12-29 | **2.14 Xotira boshqaruvi: stack va heap** — 15 bo'lim; viz: `2-14-escape` (stack yoki heap taxmin o'yini), kichik obyekt yo'li sxemasi | Go 1.26, Node 24, gcc + ASan: hamma misol va mashqlar ishga tushirildi, `output` lar solishtirildi; viz 8 holatda kompilyator javobi bilan mos. Ajratish, append, xotirada yurish (3 marta, mediana), goroutine stegi, RSS o'lchandi; OOM 64 MB konteynerda haqiqatan sinaldi (137, `OOMKilled`). Topilma: birinchi o'lchov `KeepAlive` siz 0 MB ko'rsatdi, darsda aytilgan. mcache/mcentral yo'li, Rust/Java/C# qatorlari, `pprof` va "Best practices" juft parchalari sinalmagan. 8 bayt/1 MB senariysi namunaviy. Desktop va 390px da ko'rildi |
+| 35 | 2026-12-29 | **2.15 Garbage collection** — 15 bo'lim; viz: `2-15-mark` (belgilash va havola sanog'i, graf ustida qadamma-qadam), bitta GC sikli sequence | Go 1.26, Python 3.14, Node 24, Java 17: hamma misol, testlar va mashqlar ishga tushirildi; viz 16 holatda haqiqiy CPython (sanoq va `gc.collect`) bilan mos. GOGC/GOMEMLIMIT, JVM GC pauzalari, V8 yosh avlodi va ko'rsatkichsiz map o'lchandi (3 marta, mediana); cgroup chegarasi 512 MB konteynerda sinaldi. .NET, PHP, Ruby qatorlari, `pprof`, `--max-old-space-size` maslahati, YAML va "Best practices" juft parchalari sinalmagan. Kesh senariysi namunaviy (o'lchovi haqiqiy). Desktop va 390px da ko'rildi |
