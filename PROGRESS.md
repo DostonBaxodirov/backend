@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **31 / 798** |
-| Oxirgi tayyor mavzu | 2.12 — Kuchli va zaif tiplash |
-| **Keyingi mavzu** | **2.13 — Xatolarni boshqarish: exception va qiymat sifatida** (`src/content/topics/2-13.tsx`) |
+| Tayyor mavzular | **32 / 798** |
+| Oxirgi tayyor mavzu | 2.13 — Xatolarni boshqarish: exception va qiymat sifatida |
+| **Keyingi mavzu** | **2.14 — Xotira boshqaruvi: stack va heap** (`src/content/topics/2-14.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 31 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 32 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 2.13 Xatolarni boshqarish: exception va qiymat sifatida.
+- Chala qolgan ish yo'q. Keyingisi: 2.14 Xotira boshqaruvi: stack va heap.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -192,8 +192,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   1 mln int: Go `[]int` 8, `[]any` 24, Python list 40 MB.
 - 2.12 da: implicit/explicit konversiya, to'rt katak, "12 ta klaviatura" (`1 + "2"`), JS'ning to'rt qoidasi, `Number/parseInt/int/Atoi` farqi, `config.Load` (hamma xato birdan, `ParseDuration`), Go'da `int32()` kesilishi, C'da ishora va baytlar,
   `"false"` rostligi, YAML 1.1 (`NO`, `1.10`, `22:22`), SQLite `STRICT`, `Som.UnmarshalJSON`; o'lchov (PostgreSQL 17, 1 mln qator): `id = $1` bigint 0,011, numeric parametr bilan 61,5 ms (ustun aylantiriladi, indeks ishlamaydi).
-- 2.13 Xatolarni boshqarish: exception va qiymat sifatida: ikki uslub bitta masalada (buyurtma: savat → to'lov → baza), xato turlari (kutilgan/kutilmagan, dasturchi xatosi), o'rash va `errors.Is/As/Join`, stack trace, `finally`/`defer`, bir marta log qilish,
-  yutilgan xato, chegarada HTTP javobga aylantirish, retry qilsa bo'ladigan xato, `panic`/`recover`. Takrorlamang, havola bering: `AppError` oilasi (2.7), xato tarjimasi `ErrNotFound` (2.9), Rust `Result`/`?` (1.17), let it crash (1.18), unhandled rejection (1.14).
+- 2.13 da: uch xil xato (kutilgan/muhit/dasturchi), unwinding, `%w`/`errors.Is/AsType/Join`, `saved` bayrog'i (panic'da `err != nil` li `defer` ishlamasligi), `web.Wrap` + `classify` (bitta log, `Problem` kodi, recover), yutilgan xato (`catch → []`),
+  keng `except`, `finally` ichidagi `return`, timeout — noma'lum holat (`pending`), `prices.Import` (hamma xato birdan), `retry.Do` + `Permanent`; o'lchov: bitta xato 1→100 qavatda Node 2,2→9,8, Python 0,2→8,1, Java 0,47→5,6, Go 0,001→0,63 µs.
+- 2.14 Xotira boshqaruvi: stack va heap: freym va ko'rsatkich, qiymat nega heap'ga "qochadi" (Go escape analysis, `-gcflags=-m`), stek o'sishi (Go goroutine 2 KB dan), ajratish narxi (stack/heap benchmark, `-benchmem`), `sync.Pool`, slice sig'imi, xotira oqishi
+  (map, kesilgan slice, listener), RSS va heap farqi, OOM. Stek to'lishi va rekursiya 2.1 da, egalik 1.17 da, Node/Python obyekt hajmi 2.11 da bor. 2.15 Garbage collection alohida: 2.14 da GC ni faqat bir jumlada ayting.
 - Darsdagi `output` ni qo'lda yozmang: shablondagi kodni ishga tushirib, avtomatik solishtiring (2.6 da `.ts` fayl modul bo'lmagani uchun xato jim o'tgani shunday topildi).
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
@@ -243,3 +245,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 30 | 2026-12-29 | **2.10 Kompozitsiya va meros orasida tanlash** — 15 bo'lim; viz: `2-10-layers` (o'ramlar tartibi simulyatori), so'rov yo'li sxemasi. OOP guruhi tugadi | Go 1.26, Node 24, Python 3.14: qo'shimchalar uch xil usulda, `client` o'ramlari (synctest, `-race`), `Flusher`/`Unwrap`, tuzoqlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi. Viz Go bilan 195 holatda (65 tartib × 3) mos. O'ram narxi o'lchandi (5 marta, mediana); 2ⁿ grafigi — hisob. Spring `@Transactional`, Kotlin `by` haqidagi gaplar va "Best practices" juft parchalari sinalmagan. Ikki marta yechilgan pul senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 31 | 2026-12-29 | **2.11 Statik va dinamik tiplash** — 15 bo'lim; viz: `2-11-when` (6 xato × 5 til: xato qachon ko'rinadi), chegara sxemasi | Go 1.26, Node 24, Python 3.14, mypy 2.5, tsc 5.9: hamma misol, xato xabarlari va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 30 katakda haqiqiy natija bilan mos. Tekshiruv vaqti (sun'iy 300 fayl, 5 marta), sxema narxi va xotira o'lchandi. 15% (ICSE 2017) va Mars Climate Orbiter ma'lumotlari internetdan tekshirildi. sqlc, OpenAPI, Pyre/Sorbet, linter qoidasi va "Best practices" juft parchalari sinalmagan. Bo'sh hisobot senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 32 | 2026-12-29 | **2.12 Kuchli va zaif tiplash** — 15 bo'lim; viz: `2-12-mix` (7 ifoda × 5 til: aylantiradimi, rad etadimi), "2" ning yo'li sxemasi | Go 1.26, Node 24, Python 3.14, PHP 8.5, gcc, PostgreSQL 17 (vaqtinchalik konteynerlar, o'chirildi), PyYAML 6: hamma misol va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 35 katakda haqiqiy natija bilan mos. Indeks va parametr turi o'lchandi (20 marta, mediana). MySQL xulqi, PHP 7 va Python 2 haqidagi gaplar hujjatlarga tayanadi, sinalmagan; `auto_explain` va "Best practices" dagi TS parchalari ham sinalmagan. Baza 100% senariysi namunaviy. Umumiy tuzatish: uzun nomli "Keyingi" tugmasi telefonda sahifani toshirardi (`learn/[slug]/page.tsx`); 31 darsning hammasi 390px da tekshirildi. Desktop va 390px da ko'rildi |
+| 33 | 2026-12-29 | **2.13 Xatolarni boshqarish: exception va qiymat sifatida** — 15 bo'lim; viz: `2-13-path` (xatoning yo'li: uslub, xato turi, yutish), bitta xato va uch o'quvchi sxemasi | Go 1.26, Python 3.14, Node 24: hamma misol, testlar (`-race`, synctest) va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 12 holatda Go va Python dasturlarining haqiqiy izi bilan mos. Xato narxi Java 17, Node, Python, Go da o'lchandi (sun'iy rekursiya). Dead letter, checked exception, `errcheck`, bank bilan holatni solishtirish va "Best practices" juft parchalari sinalmagan. Bo'sh qidiruv senariysi namunaviy. Desktop va 390px da ko'rildi |
