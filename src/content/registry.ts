@@ -45,6 +45,7 @@ export const registry: Record<string, () => Promise<TopicModule>> = {
   "2-18": () => import("./topics/2-18"),
   "2-19": () => import("./topics/2-19"),
   "3-1": () => import("./topics/3-1"),
+  "3-2": () => import("./topics/3-2"),
 };
 
 export const isWritten = (slug: string) => slug in registry;

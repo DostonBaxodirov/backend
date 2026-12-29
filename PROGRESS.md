@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **39 / 798** |
-| Oxirgi tayyor mavzu | 3.1 — Big O |
-| **Keyingi mavzu** | **3.2 — Vaqt murakkabligi** (`src/content/topics/3-2.tsx`) |
+| Tayyor mavzular | **40 / 798** |
+| Oxirgi tayyor mavzu | 3.2 — Vaqt murakkabligi |
+| **Keyingi mavzu** | **3.3 — Xotira murakkabligi** (`src/content/topics/3-3.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 3-bo'lim "Algoritmlar va ma'lumotlar tuzilmalari" → Murakkablik |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 39 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 40 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 3.2 Vaqt murakkabligi ("Murakkablik" guruhining ikkinchisi).
+- Chala qolgan ish yo'q. Keyingisi: 3.3 Xotira murakkabligi ("Murakkablik" guruhining uchinchisi).
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -209,8 +209,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   JSON yozish/o'qish 596/2 792 ns, jsonv2 910/1 459, Protobuf 309/644; 98 MB fayl butunlay 238 MB, oqim bilan 7–8 MB. JSON (chuqur), Protobuf va gRPC ning alohida darslari keyin keladi: u yerda sim formatini takrorlamang.
 - 3.1 da: qadam sanash, ta'rif (c, n₀), darajalar jadvali (1 s da n), O/Θ/Ω, eng yaxshi/yomon holat, O(n·m), takror buyurtmani uch usulda topish, yashirin sikl (`includes`/`in`/`Contains`), ikki barobar oshirib o'lchash, `catalog.Diff` va o'sish darajasini tekshiradigan test (`exponent`, chegara 1,35), n ni cheklash,
   `gift.Pair` (yetishmayotganini qidirish), `slots.Overlap`; o'lchov: 100 000 buyurtma juftlar 1 428, tartiblash 6,6, map 2,4 ms; 64 tagacha juftlar eng tez; JS `includes` 40 000 × 40 000 da 1,7 s, Set 3,9 ms; sodda quicksort tartibli 10 000 da 49 995 000 solishtirish.
-- 3.2 Vaqt murakkabligi: kodga qarab hisoblash. Mazmuni: ketma-ket, ichma-ich, bog'liq sikllar (n(n−1)/2, garmonik yig'indi n + n/2 + n/3…, i *= 2), ikki ko'rsatkich (nega ichma-ich while O(n)), rekursiya daraxti (chiqish joylari, `fib` 2ⁿ va memo), "bo'lib tashla" va master teorema, ikkiga bo'lib qidirish,
-  kutubxona amallari narxi (append, copy, `s[1:]`, `+=`, map, sort), o'rtacha holat va tasodif. 3.1 dagi ta'rif, jadval va takror qidirish misolini takrorlamang. 3.3 Xotira murakkabligi (qo'shimcha xotira, rekursiya stegi, vaqt-xotira savdosi), 3.4 Amortizatsiyalangan tahlil (append, hash rehash) o'z darsiga qolsin.
+- 3.2 da: to'rt qoida (qo'shish, ko'paytirish, shart, chaqiruv), bog'liq sikllar (uchburchak, garmonik, geometrik), log qayerdan chiqadi, ikki ko'rsatkich, rekursiya daraxti, master teorema (quickselect, merge sort, Karatsuba), fib va memo, tartiblashning quyi chegarasi, `+=` narxi uch tilda, amallar narxi jadvali,
+  OFFSET va kalit bo'yicha sahifalash, kategoriya daraxti (`slow`/`fast`), k ta faylni juftlab birlashtirish; o'lchov (PostgreSQL 17): 400 000 qatorni 1 000 tadan o'qish OFFSET 3 391, kalit 70 ms; 40 000 qatorli matn Go `+=` 2 117, Builder 1,3 ms, Python `self.text +=` 934 ms, oddiy o'zgaruvchida 1,2 ms.
+- 3.3 Xotira murakkabligi: kirish va qo'shimcha (auxiliary) xotira farqi, joyida (in-place) ishlash, rekursiya stegi, O(n) xotira bilan vaqt yutish va teskarisi, oqim bilan ishlash, element necha bayt (ko'rsatkich, map narxi), chegarali xotira (bitset, tanlab olish, tashqi tartiblash), kesh chegarasi. 2.14 (stack/heap, append, qiymat/ko'rsatkich),
+  2.15 (GC), 2.19 (98 MB fayl: 238 va 8 MB) o'lchovlari bor: `<Link>` bering, takrorlamang. 3.4 Amortizatsiyalangan tahlil (append, hash rehash, potensial usuli) o'z darsiga qolsin; Bloom filter 3.18 da.
 - `npm ci` hash xatosida bir necha marta uzoq kutib qayta urinadi (2 daqiqadan ko'p): sinovda `--fetch-retries=0` bering. Uzoq buyruqlarga `timeout` va `</dev/null` qo'ying.
 - Darsdagi `output` ni qo'lda yozmang: shablondagi kodni ishga tushirib, avtomatik solishtiring (2.6 da `.ts` fayl modul bo'lmagani uchun xato jim o'tgani shunday topildi).
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
@@ -269,3 +271,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 38 | 2026-12-29 | **2.18 Paket menejerlari** — 15 bo'lim; viz: `2-18-resolve` (npm, pip, Go bir ziddiyatni qanday yechadi), `npm install`/`npm ci` sxemasi | npm 11.9, Go 1.26, pip 25.1, uv 0.11, o'zimiz yozgan mahalliy npm registry, fayl Go proxy va wheel papkasi: ikki nusxa xatosi, lock'li/locksiz o'rnatish, `overrides`, buzilgan arxiv, o'rnatish skripti, dependency confusion, `lockcheck`, MVS va mashqlar ishga tushirildi, `output` lar solishtirildi; viz 96 holatda haqiqiy menejerlar bilan mos, `semver.Match` 6912 juftlikda npm kutubxonasi bilan mos. left-pad (2016) va chalk/debug (2025) internetdan tekshirildi. Cargo, Maven, Composer, Bundler, pnpm qatorlari, `npm audit`, `govulncheck`, Dockerfile, CI YAML va `GOPRIVATE` sinalmagan. Juma deploy senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 39 | 2026-12-29 | **2.19 Serializatsiya va deserializatsiya** — 15 bo'lim; viz: `2-19-bytes` (bitta obyekt JSON/MessagePack/Protobuf baytlarida, bo'laklar ma'nosi), eski va yangi servis sequence. 2-bo'lim tugadi | Go 1.26, Node 24, Python 3.14, protoc 3.21, protobuf-go 1.36, msgpack: hamma misol, testlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 42 holatda haqiqiy kutubxonalar bilan bayt-bayt mos, o'z kodlovchimiz ham kutubxona bilan bir xil. Dekoder 1,9 mln tasodifiy kirishda (fuzz) yiqilmadi. Hajm, tezlik (3 marta, mediana) va oqim xotirasi o'lchandi. Twitter `id_str` va CVE-2015-4852 internetdan tekshirildi. Avro, CBOR, Parquet, CSV/YAML qatorlari, Java/PHP deserializatsiyasi, dead letter queue, webhook imzosi sinalmagan. Bonus senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 40 | 2026-12-29 | **3.1 Big O** — 15 bo'lim; viz: `3-1-growth` (n va kompyuter tezligi bo'yicha 6 daraja), `3-1-duplicates` (takrorni topish: ikki usul poygasi) | Go 1.26, Node 24, Python 3.14: hamma misol, testlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi (3-kod misolidagi vaqtlar har safar boshqacha, u haqiqiy bitta o'lchov); viz qadamlari 33 holatda haqiqiy algoritmlar bilan mos. O'lchovlar 3–5 marta, mediana. Topilma: o'sish testi uchun 1,5 chegara band kompyuterda yolg'on signal berishi mumkin edi (kvadrat 1,49 chiqdi), 1,35 qilindi. Viz vaqtlari 1 qadam = 1 ns degan taxminga tayanadi. "n ni cheklang" parchasi (`bestBundle`) va HashDoS sinalmagan. Import senariysi namunaviy (o'lchovi haqiqiy). Desktop va 390px da ko'rildi |
+| 41 | 2026-12-29 | **3.2 Vaqt murakkabligi** — 15 bo'lim; viz: `3-2-loops` (olti xil ichma-ich sikl rasmi), `3-2-recursion` (rekursiya daraxti qavatlaridagi ish, master teorema) | Go 1.26, Python 3.14, Node 24, PostgreSQL 17 (vaqtinchalik konteyner, o'chirildi): hamma misol va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 30 holatda haqiqiy dastur bilan mos. OFFSET/kalit, `+=` (uch tilda) o'lchandi (3 marta, mediana); 4 mln qatorga bashorat — hisob. Topilma: Python'da `self.text +=` kvadrat, mahalliy o'zgaruvchida chiziqli. Amallar jadvalidan `shift`, `pop(0)` tekshirildi, qolganlari hujjat va ma'lum xossalarga tayanadi. "Best practices" dagi tartiblash parchasi va `(created_at, id)` sahifalash sinalmagan. Eksport senariysi namunaviy. Desktop va 390px da ko'rildi |
