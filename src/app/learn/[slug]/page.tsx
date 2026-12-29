@@ -68,7 +68,7 @@ async function Lesson({ params }: { params: Promise<{ slug: string }> }) {
           </div>
         )}
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {prev ? (
             <Link href={`/learn/${prev.slug}`} className="group rounded-xl border border-white/10 p-4 hover:border-brand/40">
               <div className="flex items-center gap-1 text-xs text-zinc-500"><ArrowLeft size={13} /> Oldingi</div>
