@@ -108,14 +108,14 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 <!-- STATUS:BEGIN — `npm run status` yozadi, qo'lda tahrirlamang -->
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Tayyor mavzular | **35 / 798** |
-| Oxirgi tayyor mavzu | 2.16 — Kompilyatsiya, interpretatsiya, JIT |
-| **Keyingi mavzu** | **2.17 — Regular expressions** (`src/content/topics/2-17.tsx`) |
+| Tayyor mavzular | **36 / 798** |
+| Oxirgi tayyor mavzu | 2.17 — Regular expressions |
+| **Keyingi mavzu** | **2.18 — Paket menejerlari** (`src/content/topics/2-18.tsx`) |
 | Joriy qism / bo'lim | 1-qism "Fundamental bilimlar" → 2-bo'lim "Dasturlash asoslari" |
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |---|---|---|---|
-| 1. Fundamental bilimlar | 1–5 | 113 | 35 |
+| 1. Fundamental bilimlar | 1–5 | 113 | 36 |
 | 2. Tarmoq va API | 6–9 | 95 | 0 |
 | 3. Ma'lumotlar bazalari | 10–14 | 119 | 0 |
 | 4. Kesh, navbat va asinxronlik | 15–18 | 84 | 0 |
@@ -128,7 +128,7 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 
 ## 7. Keyingi session uchun eslatma
 
-- Chala qolgan ish yo'q. Keyingisi: 2.17 Regular expressions.
+- Chala qolgan ish yo'q. Keyingisi: 2.18 Paket menejerlari.
 - Umumiy misol — internet-do'kon: 1.1 da `Shop`, `POST /orders`, "kb-1" klaviatura 350 000 so'm; 1.2 da shu mahsulot
   HTML va JSON ko'rinishida; 1.3 da ombor serveri (TCP, `:9000`) va undan so'raydigan do'kon (`GET /stock/{id}`);
   1.4 da `GET /api/products/{id}` log middleware bilan (20 ms "baza"); 1.5 da promokod (`SALE50`, −50 000 so'm);
@@ -200,8 +200,10 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
   GOMEMLIMIT 230 MB (tirik 225) da 5,36 s va p99.9 27 ms; JDK 17 eng uzun pauza Serial 133, Parallel 110, G1 17,5, ZGC 0,014 ms (lekin allocation stall 155 ms); 5 mln map GC: `*Text` 69, `Text` 10, `Flat` 0,7 ms.
 - 2.16 da: leksema → AST → bytecode → mashina kodi, `formula` paketi (`Tokens/Parse/Eval`, `Compile/Run`, `Func`, `Fold`), `tariff.Tariff` (`Set` namunalarda sinaydi, `atomic.Pointer`), `dis`/`javap`/`--print-bytecode`/`objdump`, V8 bosqichlari, deopt (bitta matn `km`), Python'da moslashuvchi bytecode, PGO,
   `eval` xavfi, glibc/musl "no such file", `exec format error`, `b.Loop()`; o'lchov: V8 Ignition/Sparkplug/Maglev/TurboFan 50,3/30,1/7,1/0,82 ns; formula Go 0,87, closure 9,7, daraxt 17,1, VM 18,6, har safar yig'ish 2 200 ns; `html/template` har safar 44, bir marta 7 µs; "salom" C 0,3, Go 0,7, Python 9,5, Node 16,6, Java 21,3 ms.
-- 2.17 Regular expressions: 2.16 dagi "bir marta yig', ko'p bajar" va kichik til fikrini davom ettiring (regex ham kichik dastur). Mazmuni: belgilar, guruh, langar, ochko'z/dangasa, NFA (Go RE2, chiziqli vaqt) va orqaga qaytish (JS, Python, Java; ReDoS ni o'lchab ko'rsatish, faqat himoya nuqtai nazaridan), Unicode, nomli guruhlar,
-  do'kon misollari (telefon +998, SKU, log qatori, promokod), qachon regex kerak emas (HTML, JSON, email), testlash, `regexp.MustCompile` joyi. Formula tili va `eval` ni takrorlamang.
+- 2.17 da: alifbo jadvali, ochko'z/dangasa (`alt -> 2, 4` va `4, 2`), nomli guruh, telefon normallashtirish, Nginx log tahlili, `redact` paketi (Luhn, `slog` `ReplaceAttr`), `regexp/syntax` ustida ikki dvigatel (`backtrack`/`parallel`), ReDoS va himoya, `$` va yangi qator, `g` bayrog'i, `\p{L}`, `sms.Render`, naqsh tengligini hamma qisqa matnda isbotlash;
+  o'lchov: `^(\w+\s?)*$` 28 harf + `!`: Go 0,002 ms, Node 1,4 s (sovuq 12,4), Python 13,5 s, PHP xato (backtrack limit), Ruby/Java tez (memoization, `\1` bilan Java 9,9 s); `/\s+$/` 40 000 bo'sh joyda 479 ms; Go'da log qatori regex 954, `strings` 94 ns.
+- 2.18 Paket menejerlari: semver va oraliqlar (`^`, `~`), lock fayl, tranzitiv bog'liqlik va olmos muammosi, Go MVS bilan npm/pip farqi, `go.sum`/integrity hash, registry va proxy/kesh, `npm ci` va `install`, dev/prod bog'liqlik, zaifliklarni tekshirish (`govulncheck`, `npm audit`), yetkazib berish zanjiri xavfsizligi (faqat himoya: typosquatting,
+  install skriptlari), monorepo/workspace, `go mod tidy/why/graph`, `replace`, vendoring, Docker'da qatlam keshi. npm xavfsizligi 1.14, Python virtual muhiti 1.13 da bor: takrorlamang, havola bering. Tarmoq sekin: mahalliy registry (verdaccio yoki `file:`/`GOPROXY=file://`) bilan kichik soxta paketlar yasab sinash qulay.
 - Darsdagi `output` ni qo'lda yozmang: shablondagi kodni ishga tushirib, avtomatik solishtiring (2.6 da `.ts` fayl modul bo'lmagani uchun xato jim o'tgani shunday topildi).
 - Muloyim to'xtashni har tilda 1,5 soniyalik so'rov va SIGTERM bilan haqiqatda sinang: Ktor'da Netty engine so'rovni uzdi, CIO yetkazdi;
   PHP-FPM'da faqat SIGQUIT + `process_control_timeout` ishladi. Kutishni `usleep` bilan taqlid qilmang: signal uni uzib, natijani buzadi.
@@ -255,3 +257,4 @@ npm run sync       # source JSON o'zgarsa, ilovaga nusxalaydi
 | 34 | 2026-12-29 | **2.14 Xotira boshqaruvi: stack va heap** — 15 bo'lim; viz: `2-14-escape` (stack yoki heap taxmin o'yini), kichik obyekt yo'li sxemasi | Go 1.26, Node 24, gcc + ASan: hamma misol va mashqlar ishga tushirildi, `output` lar solishtirildi; viz 8 holatda kompilyator javobi bilan mos. Ajratish, append, xotirada yurish (3 marta, mediana), goroutine stegi, RSS o'lchandi; OOM 64 MB konteynerda haqiqatan sinaldi (137, `OOMKilled`). Topilma: birinchi o'lchov `KeepAlive` siz 0 MB ko'rsatdi, darsda aytilgan. mcache/mcentral yo'li, Rust/Java/C# qatorlari, `pprof` va "Best practices" juft parchalari sinalmagan. 8 bayt/1 MB senariysi namunaviy. Desktop va 390px da ko'rildi |
 | 35 | 2026-12-29 | **2.15 Garbage collection** — 15 bo'lim; viz: `2-15-mark` (belgilash va havola sanog'i, graf ustida qadamma-qadam), bitta GC sikli sequence | Go 1.26, Python 3.14, Node 24, Java 17: hamma misol, testlar va mashqlar ishga tushirildi; viz 16 holatda haqiqiy CPython (sanoq va `gc.collect`) bilan mos. GOGC/GOMEMLIMIT, JVM GC pauzalari, V8 yosh avlodi va ko'rsatkichsiz map o'lchandi (3 marta, mediana); cgroup chegarasi 512 MB konteynerda sinaldi. .NET, PHP, Ruby qatorlari, `pprof`, `--max-old-space-size` maslahati, YAML va "Best practices" juft parchalari sinalmagan. Kesh senariysi namunaviy (o'lchovi haqiqiy). Desktop va 390px da ko'rildi |
 | 36 | 2026-12-29 | **2.16 Kompilyatsiya, interpretatsiya, JIT** — 15 bo'lim; viz: `2-16-vm` (formula → leksema → daraxt → bytecode → stek, qadamma-qadam), uch yo'l sxemasi | Go 1.26, Python 3.14, Node 24, Java 17, gcc: `formula` va `tariff` paketlari (`-race`, 2000 tasodifiy formula), server `curl` bilan, bytecode va mashina kodi chiqishlari, mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 9 holatda Go bilan qadamma-qadam mos. V8 bosqichlari, tillar bo'yicha sikl, start, deopt, PGO, shablon o'lchandi (3–5 marta, mediana). Alpine'da glibc fayli va arm64 fayl xatosi konteynerda haqiqatan olindi. Topilma: Go'da bytecode VM daraxtdan tez chiqmadi, darsda aytilgan. PyPy, GraalVM, CEL, `docker buildx`, ko'p bosqichli Dockerfile va "Best practices" juft parchalari sinalmagan. Savat senariysi namunaviy (o'lchovi haqiqiy). Desktop va 390px da ko'rildi |
+| 37 | 2026-12-29 | **2.17 Regular expressions** — 15 bo'lim; viz: `2-17-backtrack` (orqaga qaytadigan dvigatel qadamma-qadam, tekshiruvlar soni), bitta so'rov hammani kutdirgani sequence | Go 1.26, Node 24, Python 3.14, Java 17, PHP 8.5, Ruby 4.0 (vaqtinchalik konteynerlar): hamma misol, testlar va mashqlar ishga tushirildi, `output` lar avtomatik solishtirildi; viz 4392 holatda haqiqiy `RegExp` natijasi va Go dvigatelining tekshiruvlar soni bilan mos. ReDoS vaqti, event loop bloklanishi (o'z serverimizda), qirqish naqshi, regex va oddiy funksiyalar o'lchandi (3 marta, mediana; PHP, Ruby va 28 harfli sovuq o'lchovlar 1 martadan). Stack Overflow (2016) va Cloudflare (2019) faktlari internetdan tekshirildi. Rust, .NET, Kubernetes qayta ishga tushirishi va "Best practices" dagi parol parchalari sinalmagan. Ism maydoni senariysi namunaviy (o'lchovi haqiqiy). Desktop va 390px da ko'rildi |
